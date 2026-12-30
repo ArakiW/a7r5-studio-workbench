@@ -1,0 +1,40 @@
+name: Build A7R5 Studio Workbench (macOS & Windows)
+
+on:
+  push:
+    tags:
+      - 'workbench-v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            platform: mac
+            cmd: npm run dist:mac
+          - os: windows-latest
+            platform: win
+            cmd: npm run dist:win
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build web UI & package desktop app
+        run: ${{ matrix.cmd }}
+      - name: Upload Release Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: a7r5-studio-workbench-${{ matrix.platform }}
+          path: |
+            release/*.dmg
+            release/*.zip
+            release/*.exe
+            release/*.blockmap

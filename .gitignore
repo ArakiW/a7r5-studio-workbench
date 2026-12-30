@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+.DS_Store
+*.log
+*.pem
+*.DAT
+*.dat
+inputs.json
+stock-400-inputs/
+win-verify-output/
+a7cr-donor*/
+__pycache__/
+*.pyc

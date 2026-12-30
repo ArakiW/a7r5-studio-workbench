@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>A7R5 Studio Workbench Ver. 4.47 User Manual</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #e5e7eb;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #181a1f;
+  font-size: 8.9pt;
+  line-height: 1.46;
+}
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: #ffffff;
+  margin: 0 auto;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* ===== COVER ===== */
+.page.cover {
+  background: #0b0d12;
+  color: #f8fafc;
+}
+.cover-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 65%;
+  opacity: 0.72;
+}
+.cover-grad-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 138mm;
+  background: linear-gradient(180deg, rgba(8,10,15,0.97) 0%, rgba(8,10,15,0.86) 60%, rgba(8,10,15,0) 100%);
+}
+.cover-grad-bot {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 105mm;
+  background: linear-gradient(0deg, rgba(8,10,15,0.98) 0%, rgba(8,10,15,0.90) 60%, rgba(8,10,15,0) 100%);
+}
+.cover-stripe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4.5mm;
+  height: 100%;
+  background: linear-gradient(180deg, #ff6b2b 0%, #f48c06 45%, #c2410c 100%);
+}
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 17mm 17mm 14mm 19mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 0.6pt solid rgba(255,255,255,0.18);
+  padding-bottom: 4.5mm;
+}
+.cover-brand {
+  font-size: 9.5pt;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.cover-brand span { color: #ff6b2b; }
+.cover-doc-id {
+  text-align: right;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 7.4pt;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+.cover-title-block { margin-top: 6mm; }
+.cover-kicker {
+  display: inline-block;
+  background: #ff6b2b;
+  color: #ffffff;
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  padding: 1.5mm 3.8mm;
+  border-radius: 1.5mm;
+  margin-bottom: 4mm;
+}
+.cover-model {
+  font-size: 32pt;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.08;
+  color: #ffffff;
+  margin: 0 0 2.5mm 0;
+}
+.cover-model .alpha { color: #ff6b2b; }
+.cover-subtitle {
+  font-size: 15.5pt;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin: 0 0 3.5mm 0;
+}
+.cover-desc {
+  font-size: 9.2pt;
+  color: #cbd5e1;
+  max-width: 152mm;
+  line-height: 1.55;
+  margin: 0;
+}
+.cover-shot-frame {
+  margin: 6mm 0 2mm 0;
+  border-radius: 3mm;
+  overflow: hidden;
+  border: 0.9pt solid rgba(255, 107, 43, 0.45);
+  box-shadow: 0 10mm 22mm rgba(0, 0, 0, 0.75);
+  background: #0b0d11;
+}
+.cover-shot-frame img {
+  display: block;
+  width: 100%;
+  height: 92mm;
+  object-fit: cover;
+  object-position: top center;
+}
+.cover-bottom {
+  border-top: 0.6pt solid rgba(255,255,255,0.2);
+  padding-top: 4.5mm;
+}
+.cover-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5mm;
+  margin-bottom: 4.5mm;
+}
+.cover-pill {
+  background: rgba(255,255,255,0.07);
+  border: 0.6pt solid rgba(255,255,255,0.16);
+  border-left: 2.2pt solid #ff6b2b;
+  padding: 2.2mm 2.6mm;
+  border-radius: 1.2mm;
+}
+.cover-pill strong {
+  display: block;
+  font-size: 8pt;
+  color: #ffffff;
+  margin-bottom: 0.5mm;
+}
+.cover-pill span {
+  display: block;
+  font-size: 6.8pt;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+.cover-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 7.2pt;
+  color: #94a3b8;
+}
+.cover-meta-row strong { color: #e2e8f0; }
+
+/* ===== INTERIOR CHROME ===== */
+.page-pad {
+  position: relative;
+  height: 100%;
+  padding: 12.5mm 14mm 12mm 14mm;
+  display: flex;
+  flex-direction: column;
+}
+.thumb-tab {
+  position: absolute;
+  top: 22mm;
+  right: 0;
+  width: 5.8mm;
+  padding: 4mm 0.6mm;
+  background: #181a1f;
+  color: #ffffff;
+  font-size: 6.6pt;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-align: center;
+  border-radius: 1.6mm 0 0 1.6mm;
+}
+.thumb-tab.orange { background: #e85d04; }
+.running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.1pt solid #181a1f;
+  padding-bottom: 1.8mm;
+  margin-bottom: 4mm;
+  font-size: 7.4pt;
+  color: #4b5563;
+}
+.running-head .rh-left { font-weight: 700; color: #181a1f; }
+.running-head .rh-left span { color: #e85d04; }
+.running-head .rh-right { font-weight: 600; color: #374151; }
+.page-body { flex: 1; overflow: hidden; }
+.running-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.6pt solid #d1d5db;
+  padding-top: 1.8mm;
+  margin-top: 2.5mm;
+  font-size: 7pt;
+  color: #6b7280;
+}
+.page-num {
+  font-family: "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  font-size: 8.2pt;
+  color: #181a1f;
+  background: #f3f4f6;
+  padding: 0.5mm 2.3mm;
+  border-radius: 1mm;
+}
+
+/* ===== TYPOGRAPHY & BLOCKS ===== */
+.chap-banner {
+  display: flex;
+  align-items: center;
+  gap: 3.2mm;
+  margin-bottom: 3.2mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.8pt solid #e5e7eb;
+}
+.chap-num {
+  background: #181a1f;
+  color: #ffffff;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 10.5pt;
+  font-weight: 800;
+  padding: 1.4mm 3mm;
+  border-radius: 1.2mm;
+  border-left: 2.5pt solid #e85d04;
+  white-space: nowrap;
+}
+.chap-title-wrap h1 {
+  font-size: 13pt;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.18;
+  color: #111827;
+}
+.chap-title-wrap .chap-sub {
+  font-size: 7.6pt;
+  color: #6b7280;
+  margin-top: 0.5mm;
+}
+h2 {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #111827;
+  margin: 3mm 0 1.6mm 0;
+  padding-left: 2.4mm;
+  border-left: 2.5pt solid #e85d04;
+  line-height: 1.25;
+}
+h3 {
+  font-size: 8.9pt;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 2mm 0 1mm 0;
+}
+p { margin: 0 0 1.8mm 0; }
+ul, ol { margin: 0 0 2mm 0; padding-left: 4.5mm; }
+li { margin-bottom: 0.9mm; }
+code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 7.7pt;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.25mm 1.1mm;
+  border-radius: 0.8mm;
+  border: 0.4pt solid #e2e8f0;
+}
+.page.cover code {
+  background: rgba(255,255,255,0.12);
+  color: #fdba74;
+  border: 0.4pt solid rgba(255,255,255,0.22);
+}
+pre {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 7.1pt;
+  line-height: 1.4;
+  background: #0f131b;
+  color: #e2e8f0;
+  padding: 2.6mm 3mm;
+  border-radius: 1.6mm;
+  margin: 1.5mm 0 2.2mm 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Screenshots */
+.shot-box {
+  border-radius: 2.2mm;
+  overflow: hidden;
+  border: 0.8pt solid #cbd5e1;
+  background: #0b0d11;
+  margin: 1.8mm 0 2.4mm 0;
+  box-shadow: 0 2mm 6mm rgba(15, 23, 42, 0.12);
+}
+.shot-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shot-box.med img {
+  width: auto;
+  max-width: 100%;
+  max-height: 74mm;
+  margin: 0 auto;
+}
+.shot-box.tall img {
+  width: auto;
+  max-width: 100%;
+  max-height: 92mm;
+  margin: 0 auto;
+}
+.shot-cap {
+  background: #f8fafc;
+  border-top: 0.6pt solid #e2e8f0;
+  padding: 1.4mm 2.8mm;
+  font-size: 7.3pt;
+  color: #475569;
+  display: flex;
+  justify-content: space-between;
+}
+.shot-cap strong { color: #0f172a; }
+
+/* Callouts */
+.callout {
+  border-radius: 1.6mm;
+  padding: 2.3mm 3mm;
+  margin: 2mm 0 2.4mm 0;
+  font-size: 8.2pt;
+  line-height: 1.44;
+  border-left: 2.8pt solid #0284c7;
+  background: #f0f9ff;
+  color: #0c4a6e;
+}
+.callout.warn {
+  border-left-color: #d97706;
+  background: #fffbeb;
+  color: #78350f;
+}
+.callout.danger {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+.callout.ok {
+  border-left-color: #059669;
+  background: #ecfdf5;
+  color: #064e3b;
+}
+.callout strong.ctitle {
+  display: block;
+  margin-bottom: 0.6mm;
+  font-size: 8.4pt;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5mm 0 2.5mm 0;
+  font-size: 7.8pt;
+}
+th {
+  background: #181a1f;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 1.5mm 2mm;
+  border: 0.5pt solid #181a1f;
+}
+td {
+  padding: 1.35mm 2mm;
+  border: 0.5pt solid #d1d5db;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #f9fafb; }
+table.compact { font-size: 7.1pt; line-height: 1.32; }
+table.compact th, table.compact td { padding: 1.05mm 1.5mm; }
+table.ultra { font-size: 6.75pt; line-height: 1.25; }
+table.ultra th, table.ultra td { padding: 0.82mm 1.35mm; }
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.8mm; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm; }
+.card {
+  border: 0.6pt solid #d1d5db;
+  border-radius: 1.8mm;
+  padding: 2.6mm 3mm;
+  background: #ffffff;
+}
+.card.tint { background: #f8fafc; }
+.card-title {
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1mm;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 6.7pt;
+  font-weight: 700;
+  padding: 0.35mm 1.6mm;
+  border-radius: 0.9mm;
+  white-space: nowrap;
+}
+.b-ice { background: #d1fae5; color: #065f46; }
+.b-cool { background: #e0f2fe; color: #075985; }
+.b-warm { background: #fef3c7; color: #92400e; }
+.b-hot { background: #fee2e2; color: #991b1b; }
+.b-dark { background: #1e293b; color: #f8fafc; }
+.b-orange { background: #ffedd5; color: #9a3412; }
+
+/* Flowchart Strip */
+.flow-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2mm;
+  margin: 2.2mm 0 3mm 0;
+}
+.flow-step {
+  border: 0.7pt solid #cbd5e1;
+  border-top: 2.2pt solid #e85d04;
+  border-radius: 1.5mm;
+  padding: 2mm 2.2mm;
+  background: #f8fafc;
+}
+.flow-step .fs-num {
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 7pt;
+  font-weight: 800;
+  color: #e85d04;
+}
+.flow-step .fs-title {
+  font-size: 8.1pt;
+  font-weight: 700;
+  color: #111827;
+  margin: 0.4mm 0;
+}
+.flow-step .fs-desc {
+  font-size: 6.9pt;
+  color: #475569;
+  line-height: 1.32;
+}
+
+/* TOC */
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2mm 5mm;
+  margin: 2mm 0 3mm 0;
+}
+.toc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 0.5pt dotted #cbd5e1;
+  padding-bottom: 1.1mm;
+  font-size: 8.3pt;
+}
+.toc-row .t-ch {
+  font-family: "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  color: #e85d04;
+  margin-right: 1.8mm;
+}
+.toc-row .t-pg {
+  font-family: "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  color: #181a1f;
+  margin-left: 2mm;
+}
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <img class="cover-hero" src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/hero_cover.jpg" alt="A7R V" />
+  <div class="cover-grad-top"></div>
+  <div class="cover-grad-bot"></div>
+  <div class="cover-stripe"></div>
+  <div class="cover-inner">
+    <div>
+      <div class="cover-top-row">
+        <div class="cover-brand">SONY <span>α7R V</span> (ILCE-7RM5) · DESKTOP WORKBENCH</div>
+        <div class="cover-doc-id">DOC-ID: R5-WB-447-EN<br/>EDITION: VER. 4.47 (R5 4.85) · 12 PAGES A4</div>
+      </div>
+      <div class="cover-title-block">
+        <div class="cover-kicker">CROSS-PLATFORM DESKTOP WORKBENCH USER MANUAL</div>
+        <h1 class="cover-model"><span class="alpha">α</span>7R5 Studio Workbench</h1>
+        <div class="cover-subtitle">Modular Firmware Pruner · Thermal Optimizer · Safe SD Flasher</div>
+        <p class="cover-desc">
+          The unified macOS &amp; Windows desktop studio for Sony ILCE-7RM5 Custom Firmware (Ver. 4.47 · Base R5 4.85 + DCL3 v3).
+          Select only the features you truly need with compile-time physical pruning, automatic dependency &amp; conflict enforcement, real-time heat/battery estimation, offline RSA-2048 signing, AppleDouble-free SD flashing with full SHA-256 readback, 3-page Fn editing, and live camera log diagnostics.
+        </p>
+      </div>
+      <div class="cover-shot-frame">
+        <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/matrix.png" alt="A7R5 Studio Workbench" />
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-pills">
+        <div class="cover-pill"><strong>macOS &amp; Windows</strong><span>Single Electron + Python engine with native DMG &amp; EXE builds</span></div>
+        <div class="cover-pill"><strong>19-Module Pruning</strong><span>Ice-Cool profile cuts AP code by 79.4% &amp; strips idle workers</span></div>
+        <div class="cover-pill"><strong>Coupling &amp; Heat Meter</strong><span>Safety locks + runtime mutex alerts + live mW thermal gauge</span></div>
+        <div class="cover-pill"><strong>End-to-End Integrity</strong><span>Offline keys · zero ._ junk · byte-exact SHA-256 readback</span></div>
+      </div>
+      <div class="cover-meta-row">
+        <div><strong>Target Camera:</strong> Sony α7R V (ILCE-7RM5 · Stock 4.00 Base) &nbsp;|&nbsp; <strong>OS:</strong> macOS 13+ (ARM64/x64) · Windows 10/11 x64</div>
+        <div><strong>GitHub:</strong> ArakiW / sony-a7r5-custom-firmware</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab orange">Contents</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">Contents &amp; Safety</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">00</div>
+  <div class="chap-title-wrap">
+    <h1>Contents, Modular Philosophy &amp; Safety Boundaries</h1>
+    <div class="chap-sub">Why Compile-Time Pruning Matters &amp; Four Non-Negotiable Hardware Locks</div>
+  </div>
+</div>
+
+<h2>Table of Contents (12 Pages)</h2>
+<div class="toc-grid">
+  <div class="toc-row"><span><span class="t-ch">CH.01</span>Installation &amp; macOS / Windows Toolchain Doctor</span><span class="t-pg">P.03</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.06</span>Cross-Platform Safe SD Flasher, Assets &amp; Logs</span><span class="t-pg">P.08</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.02</span>Modular Feature Matrix &amp; 6 Smart Presets</span><span class="t-pg">P.04</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.07</span>Module-Aware 3-Page (36-Slot) Fn Studio</span><span class="t-pg">P.09</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.03</span>Complete 19-Module Technical &amp; Power Reference</span><span class="t-pg">P.05</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.08</span>First-Time Trust Setup, Backup &amp; MODE5 Rescue</span><span class="t-pg">P.10</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.04</span>Coupling Rules, Runtime Mutex &amp; Thermal Guide</span><span class="t-pg">P.06</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.09</span>CLI Automation, Parity Tests &amp; Packaging</span><span class="t-pg">P.11</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.05</span>Offline Modular Compiler &amp; RSA-2048 Signing</span><span class="t-pg">P.07</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.10</span>Troubleshooting Matrix &amp; 10-Point FAQ</span><span class="t-pg">P.12</span></div>
+</div>
+
+<h2>Why Real Compile-Time Modular Pruning?</h2>
+<p>Flashing every experimental capability (Ultra HDR, Focus Stacking, 240MP Pixel Shift, Multi-Exposure, Waveform V2, 17³ 3D-LUT, 4-channel Custom Audio, LocalSend Wi-Fi) into a single monolithic image injects up to <code>393 KB</code> of AP code, <code>122 KB</code> of static BSS RAM, and 53 CP hooks—raising standby wakeups, grip heat, and runtime feature conflicts for photographers who only use a focused subset.</p>
+<p><strong>A7R5 Studio Workbench</strong> drives true source-level modular compilation via <code>build.py --features</code>. Unchecked modules are <strong>physically omitted</strong> by <code>clang</code> and the patcher—no menu descriptors, no dynamic relocations, no background threads, and no CP intercept hooks enter your final <code>BODYDATA.DAT</code>.</p>
+
+<h2>Five-Stage End-to-End Workflow</h2>
+<div class="flow-strip">
+  <div class="flow-step"><div class="fs-num">STEP 01</div><div class="fs-title">One-Time Trust</div><div class="fs-desc">Stock 4.00 bodies perform backup + public key trust once; already unlocked cameras skip.</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 02</div><div class="fs-title">Prune Modules</div><div class="fs-desc">Pick a preset or toggle modules while inspecting couplings, mutexes &amp; thermal score.</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 03</div><div class="fs-title">Compile &amp; Sign</div><div class="fs-desc">Local clang + Python build, ext2 check, RSA-2048 signing &amp; full plaintext verification.</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 04</div><div class="fs-title">Safe SD Flash</div><div class="fs-desc">AppleDouble-free copy to Slot 1 + full SHA-256 readback + matched SD asset sync.</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 05</div><div class="fs-title">Update &amp; Inspect</div><div class="fs-desc">Run Sony's Software Update menu, then reconnect to inspect live R5*.LOG telemetry.</div></div>
+</div>
+
+<h2>Four Unbreakable Hardware Safety Locks</h2>
+<div class="grid-2">
+  <div class="card tint">
+    <div class="card-title">1. AVCAM Remains 100% Byte-Identical Stock</div>
+    <p style="margin:0;font-size:8pt;color:#475569;">No preset modifies <code>av-cam.bin</code> (locked to <code>98eabb39...</code>), guaranteeing stock video recording and USB stability.</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">2. Mechanical Shutter &amp; EFCS Hard-Locked</div>
+    <p style="margin:0;font-size:8pt;color:#475569;">Mechanical/EFCS stay strictly capped at <code>≤ 1/8000 s</code> and <code>≤ 10 fps</code>; electronic <code>1/25600 s</code> is atomically coupled to <code>RAW 12-bit</code>.</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">3. Stock Battery Thermal &amp; Charging Protection</div>
+    <p style="margin:0;font-size:8pt;color:#475569;">The QOL Unlock Trio restores 3rd-party battery percentage and suppresses popups without touching charge current, thermal, or low-voltage cutoff guards.</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">4. Strictly Offline Keys · Zero Copyrighted Binaries</div>
+    <p style="margin:0;font-size:8pt;color:#475569;">Private signing keys never leave your machine. Stock A7R V 4.00 and optional A7CR 2.01 DAT files must be legally supplied locally by the user.</p>
+  </div>
+</div>
+
+<div class="callout warn" style="margin-top:3mm;">
+  <strong class="ctitle">Disclaimer &amp; Hardware Risk Notice</strong>
+  This community project is unaffiliated with Sony Corporation. Compiling and flashing custom firmware carries inherent hardware risk. Always use a fully charged battery, preserve your unique <code>cnflasha1.img</code> backup offline, and proceed at your own risk.
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">02 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.01 Setup</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.01 Setup &amp; Toolchain</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.01</div>
+  <div class="chap-title-wrap">
+    <h1>Installation &amp; macOS / Windows Toolchain Doctor</h1>
+    <div class="chap-sub">Cross-Platform Launch, Native Dependencies &amp; Environment Preflight</div>
+  </div>
+</div>
+
+<p><strong>A7R5 Studio Workbench</strong> runs natively on both <strong>macOS 13+ (Apple Silicon &amp; Intel)</strong> and <strong>Windows 10/11 (x64)</strong>. On launch, it opens directly to the <strong>0. Guided 5-Step Wizard</strong> with <strong>Step 1 (First-Time Trust Setup, Unique Backup &amp; Rescue)</strong> pinned first, followed by one-click buttons for pip dependencies, zero-storage signing keys (<code>gamelab.phd</code>), and pure-Python stock A7R V 4.00 <code>BODYDATA.DAT</code> unpacking (zero CLI required).</p>
+
+<div class="shot-box">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/guide.png" alt="Guided 5-Step Wizard" />
+  <div class="shot-cap"><strong>Fig 1-1: 0. Guided 5-Step Wizard &amp; Live Readiness Dashboard (Ver. 4.47)</strong><span>Mandatory Step 1 trust/backup first · 1-click pip, keys &amp; stock 4.00 DAT unpacker</span></div>
+</div>
+
+<h2>macOS vs. Windows Setup Matrix</h2>
+<table>
+  <thead>
+    <tr><th style="width:18%;">Platform</th><th style="width:28%;">Desktop App Launch</th><th style="width:54%;">Local Firmware Compiler Prerequisites</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>macOS 13+</strong><br/><span style="color:#64748b;">ARM64 &amp; x64</span></td>
+      <td>Double-click <code>A7R5 Studio Workbench.app</code> or drag from <code>.dmg</code> to Applications; or run <code>npm run dev</code> from source</td>
+      <td><code>xcode-select --install</code><br/><code>brew install llvm e2fsprogs python</code><br/><code>pip3 install pyelftools capstone pycryptodome cryptography numpy</code></td>
+    </tr>
+    <tr>
+      <td><strong>Windows 10 / 11</strong><br/><span style="color:#64748b;">x64</span></td>
+      <td>Run the NSIS installer <code>Setup.exe</code> or double-click <code>Portable.exe</code> (no installation needed); or <code>npm run dev</code></td>
+      <td><code>winget install OpenJS.NodeJS.LTS Python.Python.3.12 LLVM.LLVM</code><br/><code>pip install pyelftools capstone pycryptodome cryptography numpy</code><br/><span style="color:#047857;">* Neither e2fsck nor openssl.exe is needed on Windows—the build engine automatically runs pure-Python byte-exact ext2 readback and dual-library cryptography RSA verification!</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Offline Companion Mode (No Compiler Needed)</h2>
+<div class="callout">
+  <strong class="ctitle">Already have a signed BODYDATA.DAT?</strong>
+  Even on a laptop without Clang or Python installed, the Workbench's <strong>Safe SD Flasher</strong>, <strong>Camera Log Diagnostics</strong>, and <strong>3-Page Fn Studio (<code>FN3CFG.BIN</code>)</strong> work 100% standalone right out of the box!
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">03 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.02 Matrix</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.02 Modular Matrix &amp; Presets</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.02</div>
+  <div class="chap-title-wrap">
+    <h1>Modular Feature Matrix &amp; 6 Smart Presets</h1>
+    <div class="chap-sub">Real-Time Pruning, Thermal Budget Meter &amp; Verified Compiled Footprints</div>
+  </div>
+</div>
+
+<p>The <strong>Modular Feature Matrix</strong> is the heart of the Workbench. Pick one of 6 curated presets or toggle individual cards across 6 categories. Every click instantly recomputes hard couplings, runtime mutexes, required SD assets, and the live heat/power meter.</p>
+
+<div class="shot-box med">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/matrix.png" alt="Modular Matrix" />
+  <div class="shot-cap"><strong>Fig 2-1: Modular Feature Matrix with Live Thermal &amp; Power Telemetry</strong><span>Thermal 41/100 · Cool &amp; Balanced</span></div>
+</div>
+
+<h2>Six Curated Presets &amp; Measured Binary Footprints</h2>
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:19%;">Preset</th>
+      <th style="width:8%;">Mods</th>
+      <th style="width:13%;">Thermal Score</th>
+      <th style="width:14%;">AP RX / BSS</th>
+      <th style="width:10%;">A7CR Req?</th>
+      <th style="width:36%;">Included Highlights &amp; Best Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Ice-Cool Minimal</strong></td>
+      <td><code>5/19</code></td>
+      <td><span class="badge b-ice">6/100 Ice</span></td>
+      <td><code>81 KB</code> / <code>39 KB</code><br/><span style="color:#059669;">-79.4% RX</span></td>
+      <td><strong>No</strong> (1 file)</td>
+      <td>Core filters/aspects + 3rd-party lens unlock + HD60 + 3-page Fn + QOL unlocks. Zero background compute workers, lowest heat &amp; max battery.</td>
+    </tr>
+    <tr>
+      <td><strong>Sports &amp; Wildlife Speed</strong></td>
+      <td><code>8/19</code></td>
+      <td><span class="badge b-ice">19/100 Ice</span></td>
+      <td><code>~140 KB</code></td>
+      <td>Yes</td>
+      <td>AI Auto + 3rd-party lens/WB + HD60 + Smart E-Shutter (1/25600) + RAW 12b + E-Hi++ boost; strips all mutually exclusive stacking modules.</td>
+    </tr>
+    <tr>
+      <td><strong>Street &amp; Daily Light</strong></td>
+      <td><code>10/19</code></td>
+      <td><span class="badge b-cool">41/100 Cool</span></td>
+      <td><code>~257 KB</code></td>
+      <td>Yes</td>
+      <td>Filters + AI Auto + HD60 + LCD cal + Rangefinder + 4ch Audio + 3-page Fn + LocalSend + QOL unlocks. Nimble everyday carry.</td>
+    </tr>
+    <tr>
+      <td><strong>Cinema Video Creator</strong></td>
+      <td><code>11/19</code></td>
+      <td><span class="badge b-warm">51/100 Warm</span></td>
+      <td><code>378 KB</code> / <code>114 KB</code></td>
+      <td>Yes</td>
+      <td>Big 6 + 17³ 3D-LUT + Waveform V2 + All-DISP Level + Spot IRE/Kelvin + REC Start/Stop Audio + LocalSend. Built for long video shoots.</td>
+    </tr>
+    <tr>
+      <td><strong>Computational Pro</strong></td>
+      <td><code>14/19</code></td>
+      <td><span class="badge b-warm">73/100 Warm</span></td>
+      <td><code>~387 KB</code></td>
+      <td>Yes</td>
+      <td>Full computational photography suite (Ultra HDR, Night HDR, Focus Stack, 240MP Pixel Shift, MEXP, Rangefinder Crop) + LCD cal + LocalSend.</td>
+    </tr>
+    <tr>
+      <td><strong>Ver. 4.47 Full Flagship (Base R5 4.85)</strong></td>
+      <td><code>19/19</code></td>
+      <td><span class="badge b-hot">100/100 Max</span></td>
+      <td><code>395 KB</code> / <code>120 KB</code></td>
+      <td>Yes</td>
+      <td>All 19 modules enabled on the synced R5 4.85 baseline (12-hook DCL3 v3 LCD cal, ADAM KP14/15 + affine fix, Plan-B 960-slot Waveform); verified end-to-end offline + ARM64 Unicorn 71/71.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout ok">
+  <strong class="ctitle">Understanding the Live Thermal Meter</strong>
+  Standby impact accounts for 35% of the score and active shooting/recording envelope accounts for 65% (mutually exclusive computational modules take the worst-case peak rather than naively summing). The bottom pills show whether the hidden <code>comp_worker_core</code>, <code>comp_jpeg_engine</code>, and A7CR donor are linked or completely stripped.
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">04 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.03 Catalog</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.03 19-Module Reference</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.03</div>
+  <div class="chap-title-wrap">
+    <h1>Complete 19-Module Technical &amp; Power Reference</h1>
+    <div class="chap-sub">Auto-Generated From Canonical firmware/r5/features.py Catalog</div>
+  </div>
+</div>
+
+<p>Every module's menu IDs, heat tier, estimated idle/active power delta (mW), CP hook count, AP RX code footprint (KB), and required SD companion files are synchronized directly between the desktop UI and the compiler.</p>
+
+<table class="ultra">
+  <thead>
+    <tr>
+      <th style="width:4%;">#</th>
+      <th style="width:25%;">Module / ID</th>
+      <th style="width:14%;">Category</th>
+      <th style="width:13%;">Menu MIDs</th>
+      <th style="width:10%;">Heat Tier</th>
+      <th style="width:10%;">Idle/Act mW</th>
+      <th style="width:10%;">CP / RX</th>
+      <th style="width:14%;">SD Assets</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style='font-family:monospace;'>01</td><td><strong>Core Firmware Base</strong> <span class="badge b-dark">REQ</span> <span style='color:#64748b;font-size:6.2pt;'>(core_base)</span></td><td>Core Base</td><td style='font-family:monospace;'>0x635</td><td><span class="badge b-ice">0 · Ice</span></td><td style='font-family:monospace;'>2 / 10</td><td style='font-family:monospace;'>6 / 68K</td><td style='font-family:monospace;font-size:6.3pt;'>R5NATIVE.BIN</td></tr><tr><td style='font-family:monospace;'>02</td><td><strong>A7CR AI Auto Subject Recognition + ADAM KP14/15 + LA-EA5 AF</strong> <span style='color:#64748b;font-size:6.2pt;'>(ai_auto_af)</span></td><td>AF &amp; Optics</td><td style='font-family:monospace;'>—</td><td><span class="badge b-cool">1 · Low</span></td><td style='font-family:monospace;'>0 / 45</td><td style='font-family:monospace;'>5 / 18K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>03</td><td><strong>Third-Party E-Mount Lens Protocol Unlock</strong> <span style='color:#64748b;font-size:6.2pt;'>(third_party_lens_unlock)</span></td><td>AF &amp; Optics</td><td style='font-family:monospace;'>—</td><td><span class="badge b-ice">0 · Ice</span></td><td style='font-family:monospace;'>0 / 0</td><td style='font-family:monospace;'>1 / 0K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>04</td><td><strong>Per-Lens White Balance Calibration</strong> <span style='color:#64748b;font-size:6.2pt;'>(lens_wb_cal)</span></td><td>AF &amp; Optics</td><td style='font-family:monospace;'>0x638</td><td><span class="badge b-ice">0 · Ice</span></td><td style='font-family:monospace;'>2 / 5</td><td style='font-family:monospace;'>2 / 12K</td><td style='font-family:monospace;font-size:6.3pt;'>LENSWB.BIN</td></tr><tr><td style='font-family:monospace;'>05</td><td><strong>Half-Press Hi-Res Live View</strong> <span style='color:#64748b;font-size:6.2pt;'>(s1_hires_hd60)</span></td><td>AF &amp; Optics</td><td style='font-family:monospace;'>0x642</td><td><span class="badge b-cool">1 · Low</span></td><td style='font-family:monospace;'>0 / 55</td><td style='font-family:monospace;'>2 / 6K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>06</td><td><strong>DCL3 v3 LCD Hardware Calibration</strong> <span style='color:#64748b;font-size:6.2pt;'>(dcal_lcd)</span></td><td>AF &amp; Optics</td><td style='font-family:monospace;'>0x641</td><td><span class="badge b-ice">0 · Ice</span></td><td style='font-family:monospace;'>0 / 12</td><td style='font-family:monospace;'>13 / 11K</td><td style='font-family:monospace;font-size:6.3pt;'>DCAL.BIN</td></tr><tr><td style='font-family:monospace;'>07</td><td><strong>Cinema Line Suite</strong> <span style='color:#64748b;font-size:6.2pt;'>(cinema_mlut)</span></td><td>Cinema &amp; Monitoring</td><td style='font-family:monospace;'>0x09b, 0x1f5, 0x43c</td><td><span class="badge b-cool">1 · Low</span></td><td style='font-family:monospace;'>0 / 75</td><td style='font-family:monospace;'>10 / 9K</td><td style='font-family:monospace;font-size:6.3pt;'>SLOG3_FalseColor_ARRI.cube</td></tr><tr><td style='font-family:monospace;'>08</td><td><strong>Live Waveform Monitor V2</strong> <span style='color:#64748b;font-size:6.2pt;'>(waveform_v2)</span></td><td>Cinema &amp; Monitoring</td><td style='font-family:monospace;'>0x443, 0x446</td><td><span class="badge b-cool">1 · Low</span></td><td style='font-family:monospace;'>0 / 75</td><td style='font-family:monospace;'>5 / 20K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>09</td><td><strong>Live Spot IRE &amp; Kelvin/Tint Color Meter</strong> <span style='color:#64748b;font-size:6.2pt;'>(spot_meter)</span></td><td>Cinema &amp; Monitoring</td><td style='font-family:monospace;'>0x63d</td><td><span class="badge b-cool">1 · Low</span></td><td style='font-family:monospace;'>5 / 40</td><td style='font-family:monospace;'>2 / 18K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>10</td><td><strong>In-Camera ISO 21496-1 Ultra HDR + 15MP Night HDR + UHDR Badge</strong> <span style='color:#64748b;font-size:6.2pt;'>(ultra_hdr)</span></td><td>Computational Photography</td><td style='font-family:monospace;'>0x63b</td><td><span class="badge b-hot">3 · High</span></td><td style='font-family:monospace;'>15 / 260</td><td style='font-family:monospace;'>0 / 96K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>11</td><td><strong>6-Mode Smart Focus Stacking</strong> <span style='color:#64748b;font-size:6.2pt;'>(focus_stack)</span></td><td>Computational Photography</td><td style='font-family:monospace;'>0x63f</td><td><span class="badge b-hot">3 · High</span></td><td style='font-family:monospace;'>5 / 230</td><td style='font-family:monospace;'>0 / 32K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>12</td><td><strong>In-Camera 4/8/12/16-Shot 240MP Pixel Shift Synthesis</strong> <span style='color:#64748b;font-size:6.2pt;'>(pixel_shift_240m)</span></td><td>Computational Photography</td><td style='font-family:monospace;'>0x640</td><td><span class="badge b-hot">3 · High</span></td><td style='font-family:monospace;'>5 / 310</td><td style='font-family:monospace;'>0 / 34K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>13</td><td><strong>7-Step Rangefinder Brightlines &amp; Lossless DCT Crop</strong> <span style='color:#64748b;font-size:6.2pt;'>(rangefinder_crop)</span></td><td>Computational Photography</td><td style='font-family:monospace;'>0x63c</td><td><span class="badge b-cool">1 · Low</span></td><td style='font-family:monospace;'>5 / 65</td><td style='font-family:monospace;'>0 / 20K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>14</td><td><strong>5-Mode Dual-Core Multi-Exposure with Live Ghost Overlay</strong> <span style='color:#64748b;font-size:6.2pt;'>(multi_exposure)</span></td><td>Computational Photography</td><td style='font-family:monospace;'>0x63e</td><td><span class="badge b-warm">2 · Med</span></td><td style='font-family:monospace;'>5 / 190</td><td style='font-family:monospace;'>0 / 26K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>15</td><td><strong>Smart E-Shutter</strong> <span style='color:#64748b;font-size:6.2pt;'>(eshutter_burst_raw)</span></td><td>Speed &amp; Shutter</td><td style='font-family:monospace;'>0x643, 0x644</td><td><span class="badge b-warm">2 · Med</span></td><td style='font-family:monospace;'>0 / 140</td><td style='font-family:monospace;'>9 / 14K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>16</td><td><strong>4-Channel Zero-Conflict Custom Audio</strong> <span style='color:#64748b;font-size:6.2pt;'>(custom_audio_4ch)</span></td><td>UX, Audio &amp; Wireless</td><td style='font-family:monospace;'>0x636–63a, 0x645–648</td><td><span class="badge b-cool">1 · Low</span></td><td style='font-family:monospace;'>12 / 35</td><td style='font-family:monospace;'>4 / 58K</td><td style='font-family:monospace;font-size:6.3pt;'>*.R5S</td></tr><tr><td style='font-family:monospace;'>17</td><td><strong>3-Page 36-Slot Swipeable Fn Menu + Custom Pixel Icons</strong> <span style='color:#64748b;font-size:6.2pt;'>(fn_3pages)</span></td><td>UX, Audio &amp; Wireless</td><td style='font-family:monospace;'>—</td><td><span class="badge b-ice">0 · Ice</span></td><td style='font-family:monospace;'>0 / 10</td><td style='font-family:monospace;'>0 / 22K</td><td style='font-family:monospace;font-size:6.3pt;'>FN3CFG.BIN</td></tr><tr><td style='font-family:monospace;'>18</td><td><strong>Native LocalSend v2.1 Wi-Fi Transfer + AirDrop NAN/BLE Probe</strong> <span style='color:#64748b;font-size:6.2pt;'>(localsend_wifi)</span></td><td>UX, Audio &amp; Wireless</td><td style='font-family:monospace;'>0x649</td><td><span class="badge b-hot">3 · High</span></td><td style='font-family:monospace;'>0 / 240</td><td style='font-family:monospace;'>0 / 30K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr><tr><td style='font-family:monospace;'>19</td><td><strong>QOL Trio</strong> <span style='color:#64748b;font-size:6.2pt;'>(qol_unlocks)</span></td><td>UX, Audio &amp; Wireless</td><td style='font-family:monospace;'>—</td><td><span class="badge b-ice">0 · Ice</span></td><td style='font-family:monospace;'>0 / 0</td><td style='font-family:monospace;'>0 / 0K</td><td style='font-family:monospace;font-size:6.3pt;'>—</td></tr>
+  </tbody>
+</table>
+
+<div class="grid-2" style="margin-top:2.5mm;">
+  <div class="callout" style="margin:0;">
+    <strong class="ctitle">Zero-Heat Static Patches (Recommended Always ON)</strong>
+    <code>third_party_lens_unlock</code> (4 bytes) and <code>qol_unlocks</code> (battery %, popup removal, SD speed unlock) are pure static patches: <strong>0 mW overhead, 0 background threads, 0 KB runtime code</strong>.
+  </div>
+  <div class="callout warn" style="margin:0;">
+    <strong class="ctitle">High-Load Compute &amp; RF Modules</strong>
+    The four <span class="badge b-hot">3 · High</span> modules (<code>ultra_hdr</code>, <code>focus_stack</code>, <code>pixel_shift_240m</code>, <code>localsend_wifi</code>) sleep cleanly when switched OFF in-camera, but draw significant CPU/Wi-Fi power when active. Prune any you don't use for cooler operation.
+  </div>
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">05 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.04 Thermal</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.04 Coupling &amp; Thermal Guide</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.04</div>
+  <div class="chap-title-wrap">
+    <h1>Coupling Rules, Runtime Mutex &amp; Thermal Playbook</h1>
+    <div class="chap-sub">Exact Dependency Enforcement, Shooting Exclusions &amp; Cooling Strategies</div>
+  </div>
+</div>
+
+<p>Both the Electron UI (<code>resolver.cjs</code>) and the Python compiler (<code>features.py</code>) execute identical dependency, coupling, and conflict resolution rules—verified across all 6 presets by automated parity tests.</p>
+
+<h2>1. Six Enforced Coupling &amp; Subsystem Rules</h2>
+<table>
+  <thead>
+    <tr><th style="width:26%;">Coupled Group</th><th style="width:16%;">Rule Type</th><th style="width:58%;">Engineering Rationale &amp; Automatic Behavior</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><code>core_base</code></strong></td>
+      <td><span class="badge b-dark">Required Base</span></td>
+      <td>Provides AP RX/RW segments, 1 Hz Futex sleep framework, 30-slot Custom Filters, FL2/FL3 RAM auto-heal, and 8 custom aspect ratios.</td>
+    </tr>
+    <tr>
+      <td><strong>Smart E-Shutter + RAW 14/12b + Hi++</strong><br/><code>eshutter_burst_raw</code></td>
+      <td><span class="badge b-orange">Atomic Safety</span></td>
+      <td>IMX451E's 4H minimum exposure is <code>36.75 µs</code> in 12-bit (accurate <code>1/25600 s</code>) vs <code>68.61 µs</code> in 14-bit (<code>≤ 1/16000 s</code>). Bundling them prevents accidental 14-bit over-exposure.</td>
+    </tr>
+    <tr>
+      <td><strong>Shared Compute Core &amp; 14b Engine</strong><br/><code>comp_worker_core</code> / <code>comp_jpeg_engine</code></td>
+      <td><span class="badge b-cool">Auto-Attached</span></td>
+      <td>Automatically linked if any computational, spot-meter, or LocalSend module is ON; <strong>completely stripped</strong> (saving 85+ KB &amp; eliminating the worker thread) when all are OFF.</td>
+    </tr>
+    <tr>
+      <td><strong>Cinema Big 6 + 17³ 3D-LUT</strong><br/><code>cinema_mlut</code></td>
+      <td><span class="badge b-cool">Tightly Coupled</span></td>
+      <td>Jointly unlocks Big 6 home screen, 11 AP LUT menus/Custom Keys, CP Task 171 DMAC-5 LUT engine, and cold-boot <code>/usr/data/lut/AAA</code> creation.</td>
+    </tr>
+    <tr>
+      <td><strong>Waveform V2 + All-DISP Level</strong><br/><code>waveform_v2</code></td>
+      <td><span class="badge b-cool">Shared Overlay</span></td>
+      <td>Shares <code>wfm2_ap</code>/<code>wfm2_cp</code> rendering. Disabling removes all 3 CP VSYNC/VDF/Notify hooks for cooler live view.</td>
+    </tr>
+    <tr>
+      <td><strong>AI Auto AF <code>ai_auto_af</code></strong></td>
+      <td><span class="badge b-warm">External Donor</span></td>
+      <td>Requires stock A7CR 2.01 <code>BODYDATA.DAT</code> when enabled. Unchecking skips stage <code>02c-af-port</code> and compiles cleanly from stock R5 4.00 alone.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. Runtime Conflict Matrix &amp; Synergies</h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">Shooting-Time 4-Way Mutual Exclusion</div>
+    <ul style="font-size:7.9pt;margin:0;">
+      <li><strong><code>E-Hi++ Burst</code> ↔ Computational Writers</strong> (<code>Ultra HDR</code>, <code>Focus Stack</code>, <code>240MP</code>, <code>MEXP</code>, <code>Rangefinder Crop</code>): Cannot run simultaneously during capture; the camera's 4-way mutex auto-locks conflicting writers to protect the SD bus.</li>
+      <li><strong>Stacking Modes</strong>: Ultra HDR, Focus Stack, Pixel Shift, and Multi-Exposure each enforce distinct native camera modes (RAW+JPG / Focus Bracket / Pixel Shift) and display exact lock reasons on-screen.</li>
+      <li><strong>Pruning Tip</strong>: If you shoot sports exclusively, uncheck computational writers; if you shoot landscapes, uncheck <code>eshutter_burst_raw</code>.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">Smart Synergies &amp; Thermal Warnings</div>
+    <ul style="font-size:7.9pt;margin:0;">
+      <li><strong>Synergy: <code>Ultra HDR</code> + <code>LocalSend</code></strong> — Auto-Send JPG automatically uploads finished in-camera Ultra HDR files straight to your phone/Mac.</li>
+      <li><strong>Synergy: <code>3-Page Fn</code> + Selection</strong> — Dynamically hides unselected custom modules from Fn Settings and <code>FN3CFG.BIN</code>.</li>
+      <li><strong>High-Heat Alert: <code>3D-LUT</code> + <code>Waveform V2</code> + <code>LocalSend</code></strong> — Running video monitoring alongside active Wi-Fi RF increases heat significantly; keep LocalSend OFF during long takes.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3. Practical Cooling Playbook</h2>
+<div class="grid-3">
+  <div class="card tint">
+    <div class="card-title">Cut Idle Audio Polling</div>
+    <p style="margin:0;font-size:7.8pt;">Unchecking <code>custom_audio_4ch</code> removes all 4 CP sound hooks and 250ms burst polling, restoring 100% stock Sony audio and pure 1 Hz Futex deep sleep.</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">Dedicated Video Build</div>
+    <p style="margin:0;font-size:7.8pt;">Choose <strong>Cinema Video Creator</strong> to strip all still computational stacks while retaining Big 6, 3D-LUT, Waveform V2, Spot Meter, and REC audio.</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">Summer Travel Build</div>
+    <p style="margin:0;font-size:7.8pt;">Use <strong>Ice-Cool Minimal</strong> (6/100 heat) or <strong>Street &amp; Daily Light</strong> for all-day battery life and a noticeably cooler grip.</p>
+  </div>
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">06 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.05 Build</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.05 Compiler &amp; Signing</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.05</div>
+  <div class="chap-title-wrap">
+    <h1>Offline Modular Compiler &amp; RSA-2048 Signing</h1>
+    <div class="chap-sub">Building, Auditing &amp; Independently Decrypt-Verifying Your Custom BODYDATA.DAT</div>
+  </div>
+</div>
+
+<p>Click <strong>Proceed to Build</strong> from the Modular Matrix to open the Compiler &amp; Signing Bench. Every compilation, link, ext2 check, encryption, and RSA-2048 signature runs 100% locally offline.</p>
+
+<div class="shot-box med">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/builder.png" alt="Firmware Builder" />
+  <div class="shot-cap"><strong>Fig 5-1: Modular Firmware Build &amp; Signing Workbench</strong><span>Live 7-stage progress tracker, streaming build console &amp; cryptographic receipt</span></div>
+</div>
+
+<h2>Four Steps to a Signed Custom BODYDATA.DAT</h2>
+<ol style="font-size:8.3pt;">
+  <li><strong>Verify Inputs (<code>inputs.json</code>)</strong>: Points to your locally unpacked stock A7R V 4.00 components and RSA-2048 keys (generated once via <code>prepare_stock_inputs.py</code>).</li>
+  <li><strong>Optional A7CR 2.01 Donor</strong>: Shown only when <code>ai_auto_af</code> is enabled; caches extracted donor parts after the first build so repeat builds finish in seconds.</li>
+  <li><strong>Set Target Version</strong>: Supports any custom version <code>4.01–9.99</code> (strictly higher than stock <code>4.00</code> and your camera's currently installed version, e.g., <code>4.46 → 4.47</code>).</li>
+  <li><strong>Start Build &amp; Inspect Receipt</strong>: Watch all stages complete with per-stage timing, verify <code>all_plaintext_verified: true</code> and the final SHA-256, then click <strong>Flash Directly to SD Card</strong>.</li>
+</ol>
+
+<h2>Seven-Stage Build &amp; Verification Pipeline</h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:20%;">Stage</th><th style="width:12%;">Typical Time</th><th style="width:68%;">Build Action &amp; Hard Integrity Assertions</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>01-ap</code></td><td>3–7 s</td><td>Emits <code>r5_feature_config.h</code>, compiles only selected C modules + zero-overhead stubs, dynamically patches menus/RELAs/Fn, asserts byte-exact reverse patch to stock baseline.</td></tr>
+    <tr><td><code>02-cp</code></td><td>~1.3 s</td><td>Compiles CP resident + optional page with CRC32; omits all 4 CP audio hooks when <code>custom_audio_4ch=0</code>.</td></tr>
+    <tr><td><code>02b-waveform-v2</code></td><td>0.2–0.9 s</td><td>Selectively applies Plan-B 960-slot Waveform, 12-hook DCL3 v3 LCD cal, 17³ MLUT, HD60, Smart E-Shutter, and 3rd-party lens hooks; skipped completely when all are OFF.</td></tr>
+    <tr><td><code>02c-af-port</code></td><td>~0.3 s</td><td>Runs only when <code>ai_auto_af=1</code> using embedded self-contained <code>af_recipes.json.xz</code> (no external A7R5-Toolbox needed); cleanly skipped for single-file builds.</td></tr>
+    <tr><td><code>03-retained</code></td><td>~2.3 s</td><td>Keeps <code>AVCAM</code> 100% stock, compiles <code>libmpr.so</code> (toggling SD speed unlock per <code>qol_unlocks</code>), builds 70 UI icons.</td></tr>
+    <tr><td><code>04-partitions</code></td><td>3–5 s</td><td>Patches <code>nflasha3/5/8/15</code>; runs <code>e2fsck -fn</code> + Python inode readback on macOS/Linux, pure-Python full readback on Windows.</td></tr>
+    <tr><td><code>05-package</code></td><td>~18 s</td><td>Streams TAR overlay, encrypts FDAT, signs with local RSA-2048 private key, then <strong>decrypts the entire output and dual-verifies the signature</strong> before emitting <code>BODYDATA.DAT</code>.</td></tr>
+  </tbody>
+</table>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">07 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.06 Flasher</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.06 Safe SD Flasher &amp; Logs</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.06</div>
+  <div class="chap-title-wrap">
+    <h1>Cross-Platform Safe SD Flasher, Asset Sync &amp; Logs</h1>
+    <div class="chap-sub">Zero-AppleDouble Writing, Full SHA-256 Readback &amp; Live Camera Log Viewer</div>
+  </div>
+</div>
+
+<p>The SD Flasher automatically polls macOS <code>/Volumes/*</code> and Windows removable drives every 6 seconds, identifying Sony cards (<code>DCIM</code> / <code>PRIVATE</code>) and reporting existing <code>BODYDATA.DAT</code>, filter bundles, sound counts, AppleDouble hazards, and diagnostic logs.</p>
+
+<div class="shot-box">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/flasher.png" alt="SD Flasher" />
+  <div class="shot-cap"><strong>Fig 6-1: Safe SD Card Flasher, Companion Asset Sync &amp; Live Log Reader</strong><span>Both Sony card slots detected cleanly</span></div>
+</div>
+
+<h2>Three Safeguards Built Into Every Flash</h2>
+<div class="grid-3">
+  <div class="card">
+    <div class="card-title">1. Zero ._ Junk + SHA-256 Readback</div>
+    <p style="margin:0;font-size:7.8pt;">Dragging <code>BODYDATA.DAT</code> with macOS Finder creates hidden <code>._BODYDATA.DAT</code> AppleDouble files that cause Sony's updater to abort with "Incorrect file version". The Workbench validates the UFU header, streams raw bytes with zero xattrs, deletes any <code>._*</code> file, calls <code>fsync</code>, and <strong>re-reads all 720 MB from the SD card to confirm a byte-exact SHA-256 match</strong>.</p>
+  </div>
+  <div class="card">
+    <div class="card-title">2. Module-Matched SD Companion Sync</div>
+    <p style="margin:0;font-size:7.8pt;">One click syncs only the companion files required by your selected modules: <code>R5NATIVE.BIN</code> (30-slot filter pack), a freshly tailored <code>FN3CFG.BIN</code>, <code>DCAL.BIN</code>, <code>LENSWB.BIN</code>, <code>*.R5S</code> sounds, and false-color <code>.cube</code> LUTs (placed automatically under <code>/PRIVATE/SONY/PRO/LUT/</code>).</p>
+  </div>
+  <div class="card">
+    <div class="card-title">3. Built-In Camera Log Reader</div>
+    <p style="margin:0;font-size:7.8pt;">Reconnect your card after field testing to read camera telemetry directly inside the app:
+    <br/>• <code>R5SOUND.LOG</code> — 4ch audio &amp; burst fallback
+    <br/>• <code>R5HDR.LOG</code> — Ultra HDR / stack / meter diag
+    <br/>• <code>R5LSEND.LOG</code> — LocalSend discovery &amp; transfer
+    <br/>• <code>R5AIRDROP.LOG</code> — QCA6174 NAN/BLE probe</p>
+  </div>
+</div>
+
+<div class="callout ok" style="margin-top:2.5mm;">
+  <strong class="ctitle">In-Camera Update Checklist</strong>
+  1. Click <strong>Safe Eject</strong> in the Workbench → 2. Insert the card into <strong>SLOT 1</strong> with battery ≥ 50% and vertical grip removed → 3. Navigate to <code>MENU → Setup → Setup Option → Version → Software Update</code> → 4. Allow 3–5 minutes with the red access LED blinking; <strong>never remove the battery</strong> until the camera reboots cleanly.
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">08 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.07 Fn3</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.07 3-Page Fn Studio</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.07</div>
+  <div class="chap-title-wrap">
+    <h1>Module-Aware 3-Page (36-Slot) Fn Studio</h1>
+    <div class="chap-sub">Visual Still &amp; Movie Fn Grid Editor with Automatic Pruned-Module Filtering</div>
+  </div>
+</div>
+
+<p>When <strong>3-Page Swipeable Fn Menu (<code>fn_3pages</code>)</strong> is included in your build, use the built-in Fn Studio to customize all 3 pages × 12 slots = 36 shortcuts independently for Still and Movie shooting and export camera-ready 320-byte <code>FN3CFG.BIN</code> v3 files.</p>
+
+<div class="shot-box">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/fn3.png" alt="FN3 Studio" />
+  <div class="shot-cap"><strong>Fig 7-1: Smart 3-Page Fn Studio (2×6 Live Camera Grid + 80+ Searchable Native &amp; Enabled Custom Functions)</strong><span>Zero dead tiles</span></div>
+</div>
+
+<h2>Workflow Highlights</h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">Zero Dead Slots via Matrix Sync</div>
+    <ol style="font-size:8pt;margin:0;">
+      <li>Toggle <strong>Still Fn</strong> vs. <strong>Movie Fn</strong> and select <code>Fn 1/3</code>, <code>Fn 2/3</code>, or <code>Fn 3/3</code>.</li>
+      <li>Click any tile in the 2×6 grid (highlighted in Sony Orange), then search by name or hex ID (e.g., <code>0x649</code> LocalSend, <code>0x63b</code> Ultra HDR) in the right-hand pool and click to assign.</li>
+      <li>Custom modules unchecked in the Modular Matrix are automatically hidden from the pool. Click <strong>Auto-Arrange for Enabled Modules</strong> to rebuild Page 2 cleanly in one click.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="card-title">Safe Non-Destructive Import &amp; Reset</div>
+    <ul style="font-size:8pt;margin:0;">
+      <li><strong>Direct SD Write</strong>: Encodes IEEE CRC32-verified 320 B <code>FN3CFG.BIN</code> straight to your mounted SD root; imported automatically to camera eMMC on next cold boot.</li>
+      <li><strong>Page 1 Override (Zero NVRAM Mutation)</strong>: Overrides Page 1 cleanly in RAM without modifying Sony factory NVRAM; uncheck to keep your camera's stock Page 1 layout.</li>
+      <li><strong>0-Byte Reset File</strong>: Click <strong>Write 0B Reset to SD</strong> to restore factory 3-page defaults on next cold boot.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout" style="margin-top:2.5mm;">
+  <strong class="ctitle">In-Camera Page Switching</strong>
+  Inside the <code>Fn</code> menu, swipe left/right on the LCD touchscreen or press the physical <strong><code>Trash / C4</code></strong> button to cycle smoothly through <code>Fn 1/3 → Fn 2/3 → Fn 3/3</code>.
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">09 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.08 Rescue</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.08 Trust &amp; MODE5 Rescue</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.08</div>
+  <div class="chap-title-wrap">
+    <h1>First-Time Trust Setup, Backup &amp; MODE5 Rescue</h1>
+    <div class="chap-sub">One-Time Key Installation on macOS / Windows &amp; RP2040 Unbrick Reference</div>
+  </div>
+</div>
+
+<p>A factory-stock 4.00 camera needs a <strong>one-time</strong> original partition backup and community public-key trust installation. If your camera was already unlocked previously (via <code>a7r5-rea</code> or <code>A7R5 Toolbox</code>), skip this chapter completely and go straight to modular building and SD flashing.</p>
+
+<div class="shot-box med">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/trust.png" alt="Trust Setup" />
+  <div class="shot-cap"><strong>Fig 8-1: Platform-Aware First-Time Trust &amp; Rescue Reference View</strong><span>Includes OS switcher, copyable commands &amp; safety checklist</span></div>
+</div>
+
+<h2>Platform-Specific One-Time Trust Setup</h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">macOS (ArakiW/a7r5-rea with Issue #4 Fix)</div>
+    <ol style="font-size:7.9pt;margin:0;">
+      <li>Install prerequisites: <code>brew install uv llvm lld e2fsprogs libusb</code>.</li>
+      <li>Clone <code>ArakiW/a7r5-rea</code> and run <code>sh scripts/bootstrap.sh</code>.</li>
+      <li>Restrict key permissions: <code>chmod 600 a7r5-dat-tool/keys/research-signing-private.pem</code>.</li>
+      <li>Connect camera in <code>USB = Mass Storage (MSC)</code> directly to a Mac USB port and run:<br/><code>.venv/bin/python -B scripts/trust_update/update_trust.py --engine kit</code></li>
+      <li><strong>Archive <code>.local/trust-update-*/cnflasha1.img</code> offline</strong> in at least two safe locations.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="card-title">Windows 10 / 11 x64</div>
+    <ol style="font-size:7.9pt;margin:0;">
+      <li>Confirm stock 4.00 firmware, battery ≥ 80%, vertical grip detached, direct motherboard USB port.</li>
+      <li>Bind <code>WinUSB</code> drivers for normal mode (<code>054C:0E0A</code>) and service mode (<code>054C:0336</code>) using Zadig or the community driver helper.</li>
+      <li>Capture and safely store your unique camera backup <code>cnflasha1.img</code> before any write.</li>
+      <li>Install the community public key (<code>research-public.pem</code>, SHA-256 <code>7f65b296...858a</code>) and confirm full readback verification.</li>
+      <li>Return to normal USB mode—every future update uses this Workbench's SD Flasher.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>RP2040-Zero MODE5 Downgrade &amp; Unbrick</h2>
+<div class="callout danger" style="margin-bottom:0;">
+  <strong class="ctitle">When to Use MODE5</strong>
+  Use MODE5 whenever downgrading from a higher custom version number (e.g., <code>4.80 → 4.40</code> or back to stock <code>4.00</code>), or recovering from an experimental boot issue. An inexpensive RP2040-Zero UART adapter (see <code>ArakiW/a7r5-rea/a7r5-fastboot</code>) boots Sony's maintenance MODE5, bypassing version checks to flash any valid <code>BODYDATA.DAT</code> from <strong>SLOT 1</strong>. <strong>Never copy an A7CR 2.01 DAT onto an A7R V SD card!</strong>
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">10 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.09 CLI/CI</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.09 CLI, Tests &amp; Packaging</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.09</div>
+  <div class="chap-title-wrap">
+    <h1>CLI Automation, Parity Tests &amp; Dual-OS Releases</h1>
+    <div class="chap-sub">Scriptable Modular Builds, Automated Test Suite &amp; GitHub Actions CI</div>
+  </div>
+</div>
+
+<p>Every Workbench capability is backed by clean, scriptable CLI entry points so power users and maintainers can automate builds, run regression checks, and ship native macOS &amp; Windows binaries.</p>
+
+<h2>1. Scriptable Modular Firmware Builds (macOS / Linux / Windows)</h2>
+<pre># 1. Inspect the canonical 19-module catalog, coupling graph &amp; 6 presets
+python3 -B firmware/r5/features.py --dump-catalog
+
+# 2. Export a preset profile (e.g., Ice-Cool Minimal — no A7CR donor needed!)
+python3 -B firmware/r5/features.py --preset ice_cool_pure &gt; ice_cool.json
+
+# 3. Compile, verify ext2, sign with RSA-2048 &amp; decrypt-verify in one command
+python3 -B firmware/r5/build.py \
+  --inputs /path/to/inputs.json \
+  --features ice_cool.json \
+  --version 4.47 \
+  --stage all \
+  --output /path/to/build-ice-cool-out</pre>
+<p style="font-size:8pt;color:#475569;">For profiles with <code>ai_auto_af</code> enabled, add <code>--a7cr-dat /path/to/A7CR_2.01.DAT --donor-cache /path/to/donor-cache</code> and set <code>A7R5_TOOLBOX_CORE</code>.</p>
+
+<h2>2. Automated Parity &amp; Codec Test Suite (<code>npm run test:core</code>)</h2>
+<div class="grid-2">
+  <div class="card tint">
+    <div class="card-title">JS ↔ Python Engine Parity</div>
+    <ul style="font-size:7.9pt;margin:0;">
+      <li>Asserts 100% equality between Electron's <code>resolver.cjs</code> and <code>firmware/r5/features.py</code> across all 6 presets (enabled IDs, derived subsystems, thermal scores, and mutex counts).</li>
+      <li>Verifies <code>core_base</code> lock enforcement and zero-worker stripping on empty selections.</li>
+    </ul>
+  </div>
+  <div class="card tint">
+    <div class="card-title">FN3 Binary &amp; Drive Scanner Checks</div>
+    <ul style="font-size:7.9pt;margin:0;">
+      <li>Round-trips 320-byte <code>FN3CFG.BIN</code> v3 including <code>0x649 LocalSend</code> and verifies IEEE CRC32.</li>
+      <li>Confirms disabled modules are filtered out of <code>FN3CFG.BIN</code> and tests live removable-drive discovery.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3. Building macOS (.dmg / .app) &amp; Windows (.exe Installer / Portable)</h2>
+<div class="grid-2">
+  <div>
+    <h3>Local Packaging Commands</h3>
+    <pre># On macOS (builds arm64 + x64 .app / .dmg / .zip)
+cd a7r5-studio-workbench
+npm install
+npm run pack:mac   # Unpacked .app bundle
+npm run dist:mac   # Distributable .dmg + .zip
+
+# On Windows 10/11 PowerShell (x64 Setup + Portable)
+npm install
+npm run dist:win   # NSIS Setup + Portable .exe</pre>
+  </div>
+  <div>
+    <h3>GitHub Actions Dual-OS CI</h3>
+    <pre># Included at .github/workflows/build-workbench.yml
+# Push a workbench-v* tag or run manually in Actions:
+git tag workbench-v4.47.0
+git push origin workbench-v4.47.0
+
+# Runs on macos-15 &amp; windows-latest runners:
+# - a7r5-studio-workbench-mac (.dmg / .zip)
+# - a7r5-studio-workbench-win (Setup / Portable)</pre>
+  </div>
+</div>
+
+<div class="callout" style="margin-top:1.5mm;">
+  <strong class="ctitle">macOS Unsigned Community Build Note</strong>
+  If macOS Gatekeeper warns about an unidentified developer on another Mac, clear the quarantine attribute once with <code>xattr -cr "/Applications/A7R5 Studio Workbench.app"</code> and launch normally.
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">11 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab orange">CH.10 FAQ</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) User Manual</div>
+      <div class="rh-right">CH.10 Troubleshooting &amp; FAQ</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.10</div>
+  <div class="chap-title-wrap">
+    <h1>Troubleshooting Matrix &amp; 10-Point FAQ</h1>
+    <div class="chap-sub">Common Pitfalls, Cross-Platform Solutions &amp; Community Answers</div>
+  </div>
+</div>
+
+<h2>Quick Troubleshooting Matrix</h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:27%;">Symptom / Error</th><th style="width:29%;">Root Cause</th><th style="width:44%;">Verified Fix</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Camera reports <strong>"Incorrect file version"</strong> or ignores update</td>
+      <td>(1) macOS Finder left <code>._BODYDATA.DAT</code>; (2) card in Slot 2; (3) target version ≤ current camera version.</td>
+      <td>Write via Workbench's <strong>Safe SD Flasher</strong> (strips <code>._*</code> + verifies SHA-256), insert into <strong>SLOT 1</strong>, and ensure version &gt; current body version.</td>
+    </tr>
+    <tr>
+      <td>Build fails with <code>--a7cr-dat is required</code></td>
+      <td><code>ai_auto_af</code> is checked without an A7CR 2.01 DAT path.</td>
+      <td>Select your A7CR 2.01 DAT in the Builder, or uncheck <code>ai_auto_af</code> to switch to single-file R5 4.00 compilation.</td>
+    </tr>
+    <tr>
+      <td>Windows reports missing <code>clang</code> or Python modules</td>
+      <td>LLVM not installed or <code>clang.exe</code> not yet on PATH.</td>
+      <td>Run <code>winget install LLVM.LLVM</code> and install the 5 pip packages, restart Workbench, and click <strong>Re-Check</strong>.</td>
+    </tr>
+    <tr>
+      <td>Custom build skips <code>validation.lock.json</code></td>
+      <td>Expected—lock hashes apply only to the full 19/19 release.</td>
+      <td>Every custom build still enforces 100% reverse-patch audits, ext2 readback checks, and full plaintext decryption + RSA signature verification.</td>
+    </tr>
+    <tr>
+      <td>A custom Fn tile does nothing after flashing a trimmed build</td>
+      <td>Old <code>FN3CFG.BIN</code> still references a pruned module.</td>
+      <td>Open <strong>3-Page Fn Studio</strong> → click <strong>Auto-Arrange for Enabled Modules</strong> → <strong>Write to SD</strong> → cold-boot camera.</td>
+    </tr>
+    <tr>
+      <td>SD Flasher shows no camera drives</td>
+      <td>Camera USB mode set to PC Remote / MTP instead of MSC.</td>
+      <td>Set camera to <code>Setup → USB → USB Connection Mode → Mass Storage (MSC)</code>, or use an external SD card reader.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Top 10 Frequently Asked Questions</h2>
+<div class="grid-2" style="font-size:7.8pt;line-height:1.42;">
+  <div>
+    <p><strong>Q1: Does pruning genuinely reduce camera heat and battery drain?</strong><br/>Yes. Disabled modules are excluded from the compiled binary: removing <code>custom_audio_4ch</code> strips 4 CP audio hooks and 250ms burst polling; removing compute modules eliminates the background worker thread and 85+ KB of code; removing <code>waveform_v2</code> drops 3 CP VSYNC/VDF hooks. The Ice-Cool build cuts injected AP code by 79.4%.</p>
+    <p><strong>Q2: Can I keep my legacy 800-byte DCL2 DCAL.BIN after updating to R5 4.85?</strong><br/>No. R5 4.85 upgrades LCD calibration to 12-hook DCL3 v3 (ΔE₀₀ = 0.40) and strictly rejects legacy 800-byte DCL2 files. The SD Flasher flags old DCL2 cards and syncs the new 864-byte DCL3 v3 <code>DCAL.BIN</code> automatically.</p>
+    <p><strong>Q3: How do I add back a feature I pruned earlier?</strong><br/>Check the module again in the Matrix, click <code>+0.01</code> on the version (e.g., <code>4.47 → 4.48</code>), rebuild, and flash via SD in under a minute—your camera settings and filters stay intact.</p>
+    <p><strong>Q4: Why are 1/25600 s E-Shutter and RAW 12-bit locked together?</strong><br/>IMX451E's physical 4H floor is ~1/14575 s in 14-bit and ~1/27211 s in 12-bit. Atomic coupling guarantees zero accidental over-exposure in 14-bit mode.</p>
+    <p><strong>Q5: Why aren't stock Sony 4.00 DAT files bundled?</strong><br/>For strict copyright compliance, only open-source patches and tooling are distributed; users supply their own legally obtained stock Sony update files locally.</p>
+  </div>
+  <div>
+    <p><strong>Q6: Are Windows builds without e2fsck or openssl.exe equally verified?</strong><br/>Yes. Windows builds run a built-in pure-Python byte-exact ext2 inode readback check and dual-library RSA-2048 verification via Python's independent <code>cryptography</code> backend.</p>
+    <p><strong>Q7: How do I move my signing identity to another computer?</strong><br/>Copy your <code>research-public.pem</code>, <code>research-signing-private.pem</code>, and unique <code>cnflasha1.img</code> backup offline; on macOS keep <code>chmod 600</code> on the private key.</p>
+    <p><strong>Q8: Can I revert completely back to stock Sony 4.00?</strong><br/>Yes—boot MODE5 with an RP2040-Zero adapter to flash stock 4.00 <code>BODYDATA.DAT</code>, and optionally restore your original <code>cnflasha1.img</code> backup.</p>
+    <p><strong>Q9: Does LocalSend require special camera drivers?</strong><br/>No. Connect camera Wi-Fi to your phone hotspot or home router and open the free LocalSend app; when switched OFF in-camera it uses 0 threads and 0 Wi-Fi power.</p>
+    <p><strong>Q10: How do I report an issue with proper diagnostics?</strong><br/>Open the Workbench's SD Flasher log viewer, copy <code>R5SOUND.LOG</code> / <code>R5HDR.LOG</code> / <code>R5LSEND.LOG</code> / <code>R5AIRDROP.LOG</code>, and share them along with your enabled module list.</p>
+  </div>
+</div>
+
+<div class="callout ok" style="margin-top:2.2mm;margin-bottom:0;">
+  <strong class="ctitle">License &amp; Community Acknowledgements</strong>
+  Released under <code>GPL-3.0-only</code>. Deep gratitude to Hearts-Ace, Liwenru88 (a7r5-rea), Aestate (A7R5-Toolbox), DaCongJiang, Erlla, ArcaneLantern, xcsilent, and every Sony α7R V photographer contributing real-world tests!
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · Open-Source Community Manual (Unaffiliated with Sony)</span>
+      <span class="page-num">12 / 12</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

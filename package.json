@@ -1,0 +1,32 @@
+{
+  "name": "a7r5-studio-workbench",
+  "productName": "A7R5 Studio Workbench",
+  "version": "4.47.0",
+  "description": "Cross-platform (macOS & Windows) Modular Firmware Builder, Thermal Optimizer, Safe SD Flasher & 3-Page Fn Studio for Sony ILCE-7RM5 (A7R V)",
+  "main": "electron/main.cjs",
+  "author": "ArakiW",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev:web": "vite --host 127.0.0.1 --port 5179",
+    "build:web": "vite build",
+    "dev": "vite build && electron .",
+    "start": "electron .",
+    "test:core": "node electron/test_core.cjs",
+    "pack:mac": "vite build && electron-builder --mac --dir",
+    "dist:mac": "vite build && electron-builder --mac dmg zip",
+    "dist:win": "vite build && electron-builder --win nsis portable"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12",
+    "tailwindcss": "^4.1.17",
+    "vite": "^6.2.5"
+  }
+}

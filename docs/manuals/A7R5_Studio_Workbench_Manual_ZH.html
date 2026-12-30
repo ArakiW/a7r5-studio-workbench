@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>A7R5 Studio Workbench Ver. 4.47 使用说明书</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #e5e7eb;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: #181a1f;
+  font-size: 8.9pt;
+  line-height: 1.46;
+}
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  background: #ffffff;
+  margin: 0 auto;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+/* ===== COVER ===== */
+.page.cover {
+  background: #0b0d12;
+  color: #f8fafc;
+}
+.cover-hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 65%;
+  opacity: 0.72;
+}
+.cover-grad-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 138mm;
+  background: linear-gradient(180deg, rgba(8,10,15,0.97) 0%, rgba(8,10,15,0.86) 60%, rgba(8,10,15,0) 100%);
+}
+.cover-grad-bot {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 105mm;
+  background: linear-gradient(0deg, rgba(8,10,15,0.98) 0%, rgba(8,10,15,0.90) 60%, rgba(8,10,15,0) 100%);
+}
+.cover-stripe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 4.5mm;
+  height: 100%;
+  background: linear-gradient(180deg, #ff6b2b 0%, #f48c06 45%, #c2410c 100%);
+}
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 17mm 17mm 14mm 19mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 0.6pt solid rgba(255,255,255,0.18);
+  padding-bottom: 4.5mm;
+}
+.cover-brand {
+  font-size: 9.5pt;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+.cover-brand span { color: #ff6b2b; }
+.cover-doc-id {
+  text-align: right;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 7.4pt;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+.cover-title-block { margin-top: 6mm; }
+.cover-kicker {
+  display: inline-block;
+  background: #ff6b2b;
+  color: #ffffff;
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  padding: 1.5mm 3.8mm;
+  border-radius: 1.5mm;
+  margin-bottom: 4mm;
+}
+.cover-model {
+  font-size: 32pt;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.08;
+  color: #ffffff;
+  margin: 0 0 2.5mm 0;
+}
+.cover-model .alpha { color: #ff6b2b; }
+.cover-subtitle {
+  font-size: 15.5pt;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin: 0 0 3.5mm 0;
+}
+.cover-desc {
+  font-size: 9.2pt;
+  color: #cbd5e1;
+  max-width: 152mm;
+  line-height: 1.55;
+  margin: 0;
+}
+.cover-shot-frame {
+  margin: 6mm 0 2mm 0;
+  border-radius: 3mm;
+  overflow: hidden;
+  border: 0.9pt solid rgba(255, 107, 43, 0.45);
+  box-shadow: 0 10mm 22mm rgba(0, 0, 0, 0.75);
+  background: #0b0d11;
+}
+.cover-shot-frame img {
+  display: block;
+  width: 100%;
+  height: 92mm;
+  object-fit: cover;
+  object-position: top center;
+}
+.cover-bottom {
+  border-top: 0.6pt solid rgba(255,255,255,0.2);
+  padding-top: 4.5mm;
+}
+.cover-pills {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2.5mm;
+  margin-bottom: 4.5mm;
+}
+.cover-pill {
+  background: rgba(255,255,255,0.07);
+  border: 0.6pt solid rgba(255,255,255,0.16);
+  border-left: 2.2pt solid #ff6b2b;
+  padding: 2.2mm 2.6mm;
+  border-radius: 1.2mm;
+}
+.cover-pill strong {
+  display: block;
+  font-size: 8pt;
+  color: #ffffff;
+  margin-bottom: 0.5mm;
+}
+.cover-pill span {
+  display: block;
+  font-size: 6.8pt;
+  color: #94a3b8;
+  line-height: 1.3;
+}
+.cover-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 7.2pt;
+  color: #94a3b8;
+}
+.cover-meta-row strong { color: #e2e8f0; }
+
+/* ===== INTERIOR CHROME ===== */
+.page-pad {
+  position: relative;
+  height: 100%;
+  padding: 12.5mm 14mm 12mm 14mm;
+  display: flex;
+  flex-direction: column;
+}
+.thumb-tab {
+  position: absolute;
+  top: 22mm;
+  right: 0;
+  width: 5.8mm;
+  padding: 4mm 0.6mm;
+  background: #181a1f;
+  color: #ffffff;
+  font-size: 6.6pt;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-align: center;
+  border-radius: 1.6mm 0 0 1.6mm;
+}
+.thumb-tab.orange { background: #e85d04; }
+.running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.1pt solid #181a1f;
+  padding-bottom: 1.8mm;
+  margin-bottom: 4mm;
+  font-size: 7.4pt;
+  color: #4b5563;
+}
+.running-head .rh-left { font-weight: 700; color: #181a1f; }
+.running-head .rh-left span { color: #e85d04; }
+.running-head .rh-right { font-weight: 600; color: #374151; }
+.page-body { flex: 1; overflow: hidden; }
+.running-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 0.6pt solid #d1d5db;
+  padding-top: 1.8mm;
+  margin-top: 2.5mm;
+  font-size: 7pt;
+  color: #6b7280;
+}
+.page-num {
+  font-family: "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  font-size: 8.2pt;
+  color: #181a1f;
+  background: #f3f4f6;
+  padding: 0.5mm 2.3mm;
+  border-radius: 1mm;
+}
+
+/* ===== TYPOGRAPHY & BLOCKS ===== */
+.chap-banner {
+  display: flex;
+  align-items: center;
+  gap: 3.2mm;
+  margin-bottom: 3.2mm;
+  padding-bottom: 2mm;
+  border-bottom: 0.8pt solid #e5e7eb;
+}
+.chap-num {
+  background: #181a1f;
+  color: #ffffff;
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 10.5pt;
+  font-weight: 800;
+  padding: 1.4mm 3mm;
+  border-radius: 1.2mm;
+  border-left: 2.5pt solid #e85d04;
+  white-space: nowrap;
+}
+.chap-title-wrap h1 {
+  font-size: 13pt;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.18;
+  color: #111827;
+}
+.chap-title-wrap .chap-sub {
+  font-size: 7.6pt;
+  color: #6b7280;
+  margin-top: 0.5mm;
+}
+h2 {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #111827;
+  margin: 3mm 0 1.6mm 0;
+  padding-left: 2.4mm;
+  border-left: 2.5pt solid #e85d04;
+  line-height: 1.25;
+}
+h3 {
+  font-size: 8.9pt;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 2mm 0 1mm 0;
+}
+p { margin: 0 0 1.8mm 0; }
+ul, ol { margin: 0 0 2mm 0; padding-left: 4.5mm; }
+li { margin-bottom: 0.9mm; }
+code {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 7.7pt;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 0.25mm 1.1mm;
+  border-radius: 0.8mm;
+  border: 0.4pt solid #e2e8f0;
+}
+.page.cover code {
+  background: rgba(255,255,255,0.12);
+  color: #fdba74;
+  border: 0.4pt solid rgba(255,255,255,0.22);
+}
+pre {
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 7.1pt;
+  line-height: 1.4;
+  background: #0f131b;
+  color: #e2e8f0;
+  padding: 2.6mm 3mm;
+  border-radius: 1.6mm;
+  margin: 1.5mm 0 2.2mm 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Screenshots */
+.shot-box {
+  border-radius: 2.2mm;
+  overflow: hidden;
+  border: 0.8pt solid #cbd5e1;
+  background: #0b0d11;
+  margin: 1.8mm 0 2.4mm 0;
+  box-shadow: 0 2mm 6mm rgba(15, 23, 42, 0.12);
+}
+.shot-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shot-box.med img {
+  width: auto;
+  max-width: 100%;
+  max-height: 74mm;
+  margin: 0 auto;
+}
+.shot-box.tall img {
+  width: auto;
+  max-width: 100%;
+  max-height: 92mm;
+  margin: 0 auto;
+}
+.shot-cap {
+  background: #f8fafc;
+  border-top: 0.6pt solid #e2e8f0;
+  padding: 1.4mm 2.8mm;
+  font-size: 7.3pt;
+  color: #475569;
+  display: flex;
+  justify-content: space-between;
+}
+.shot-cap strong { color: #0f172a; }
+
+/* Callouts */
+.callout {
+  border-radius: 1.6mm;
+  padding: 2.3mm 3mm;
+  margin: 2mm 0 2.4mm 0;
+  font-size: 8.2pt;
+  line-height: 1.44;
+  border-left: 2.8pt solid #0284c7;
+  background: #f0f9ff;
+  color: #0c4a6e;
+}
+.callout.warn {
+  border-left-color: #d97706;
+  background: #fffbeb;
+  color: #78350f;
+}
+.callout.danger {
+  border-left-color: #dc2626;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+.callout.ok {
+  border-left-color: #059669;
+  background: #ecfdf5;
+  color: #064e3b;
+}
+.callout strong.ctitle {
+  display: block;
+  margin-bottom: 0.6mm;
+  font-size: 8.4pt;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5mm 0 2.5mm 0;
+  font-size: 7.8pt;
+}
+th {
+  background: #181a1f;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 1.5mm 2mm;
+  border: 0.5pt solid #181a1f;
+}
+td {
+  padding: 1.35mm 2mm;
+  border: 0.5pt solid #d1d5db;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #f9fafb; }
+table.compact { font-size: 7.1pt; line-height: 1.32; }
+table.compact th, table.compact td { padding: 1.05mm 1.5mm; }
+table.ultra { font-size: 6.75pt; line-height: 1.25; }
+table.ultra th, table.ultra td { padding: 0.82mm 1.35mm; }
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.8mm; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm; }
+.card {
+  border: 0.6pt solid #d1d5db;
+  border-radius: 1.8mm;
+  padding: 2.6mm 3mm;
+  background: #ffffff;
+}
+.card.tint { background: #f8fafc; }
+.card-title {
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1mm;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  font-size: 6.7pt;
+  font-weight: 700;
+  padding: 0.35mm 1.6mm;
+  border-radius: 0.9mm;
+  white-space: nowrap;
+}
+.b-ice { background: #d1fae5; color: #065f46; }
+.b-cool { background: #e0f2fe; color: #075985; }
+.b-warm { background: #fef3c7; color: #92400e; }
+.b-hot { background: #fee2e2; color: #991b1b; }
+.b-dark { background: #1e293b; color: #f8fafc; }
+.b-orange { background: #ffedd5; color: #9a3412; }
+
+/* Flowchart Strip */
+.flow-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2mm;
+  margin: 2.2mm 0 3mm 0;
+}
+.flow-step {
+  border: 0.7pt solid #cbd5e1;
+  border-top: 2.2pt solid #e85d04;
+  border-radius: 1.5mm;
+  padding: 2mm 2.2mm;
+  background: #f8fafc;
+}
+.flow-step .fs-num {
+  font-family: "SF Mono", Menlo, monospace;
+  font-size: 7pt;
+  font-weight: 800;
+  color: #e85d04;
+}
+.flow-step .fs-title {
+  font-size: 8.1pt;
+  font-weight: 700;
+  color: #111827;
+  margin: 0.4mm 0;
+}
+.flow-step .fs-desc {
+  font-size: 6.9pt;
+  color: #475569;
+  line-height: 1.32;
+}
+
+/* TOC */
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2mm 5mm;
+  margin: 2mm 0 3mm 0;
+}
+.toc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 0.5pt dotted #cbd5e1;
+  padding-bottom: 1.1mm;
+  font-size: 8.3pt;
+}
+.toc-row .t-ch {
+  font-family: "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  color: #e85d04;
+  margin-right: 1.8mm;
+}
+.toc-row .t-pg {
+  font-family: "SF Mono", Menlo, monospace;
+  font-weight: 700;
+  color: #181a1f;
+  margin-left: 2mm;
+}
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <img class="cover-hero" src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/hero_cover.jpg" alt="A7R V" />
+  <div class="cover-grad-top"></div>
+  <div class="cover-grad-bot"></div>
+  <div class="cover-stripe"></div>
+  <div class="cover-inner">
+    <div>
+      <div class="cover-top-row">
+        <div class="cover-brand">SONY <span>α7R V</span> (ILCE-7RM5) · DESKTOP WORKBENCH</div>
+        <div class="cover-doc-id">DOC-ID: R5-WB-447-ZH<br/>EDITION: VER. 4.47 (R5 4.85) · 12 PAGES A4</div>
+      </div>
+      <div class="cover-title-block">
+        <div class="cover-kicker">跨平台桌面刷写台官方风使用说明书</div>
+        <h1 class="cover-model"><span class="alpha">α</span>7R5 Studio Workbench</h1>
+        <div class="cover-subtitle">模块化固件裁剪 · 耦合冲突仲裁 · 功耗降温 · 安全刷写台</div>
+        <p class="cover-desc">
+          专为 Sony ILCE-7RM5 魔改增强固件（Ver. 4.47 · 基于上游 R5 4.85 + DCL3 v3）打造的 macOS &amp; Windows 跨平台桌面工作台。
+          按需挑选功能进行编译期物理裁剪、自动校验模块依赖与拍摄互斥、实时预估机身发热量与耗电，并完成本地 RSA-2048 签名、零 <code>._*</code> 污染 SD 卡刷写、3 页 Fn 编排与机内日志诊断。
+        </p>
+      </div>
+      <div class="cover-shot-frame">
+        <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/matrix.png" alt="A7R5 Studio Workbench" />
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-pills">
+        <div class="cover-pill"><strong>macOS &amp; Windows</strong><span>一套 Electron + Python 引擎，支持 DMG / EXE 双端打包</span></div>
+        <div class="cover-pill"><strong>19 项编译期裁剪</strong><span>精简版 AP 体积直降 79.4%，物理剔除无用线程与钩子</span></div>
+        <div class="cover-pill"><strong>耦合与热功耗预估</strong><span>强制安全耦合 + 拍摄互斥提示 + 实时待机/活跃热力条</span></div>
+        <div class="cover-pill"><strong>全链路安全校验</strong><span>私钥绝不出机 · 自动去 ._ · 全量 SHA-256 回读核验</span></div>
+      </div>
+      <div class="cover-meta-row">
+        <div><strong>适用机身：</strong>Sony α7R V (ILCE-7RM5 · 原厂 4.00 基线) &nbsp;|&nbsp; <strong>系统支持：</strong>macOS 13+ (ARM64/x64) · Windows 10/11 x64</div>
+        <div><strong>开源仓库：</strong>ArakiW / sony-a7r5-custom-firmware</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab orange">目录总览</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">目录与安全底线</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">00</div>
+  <div class="chap-title-wrap">
+    <h1>目录、核心架构与安全底线</h1>
+    <div class="chap-sub">Table of Contents, Modular Philosophy &amp; Hardware Safety Boundaries</div>
+  </div>
+</div>
+
+<h2>说明书目录（共 12 页）</h2>
+<div class="toc-grid">
+  <div class="toc-row"><span><span class="t-ch">CH.01</span>安装部署与 macOS / Windows 环境体检</span><span class="t-pg">P.03</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.06</span>跨平台 SD 卡安全刷写、资源包与日志直读</span><span class="t-pg">P.08</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.02</span>模块裁剪工坊与六大场景预设实测对比</span><span class="t-pg">P.04</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.07</span>模块联动 3 页 36 槽 Fn 配置台 (FN3CFG)</span><span class="t-pg">P.09</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.03</span>19 项功能模块完整参数与功耗速查表</span><span class="t-pg">P.05</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.08</span>首次信任环境写入、原机备份与救砖指南</span><span class="t-pg">P.10</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.04</span>依赖耦合、拍摄互斥矩阵与机身降温指南</span><span class="t-pg">P.06</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.09</span>CLI 进阶用法、自动化校验与双端发版</span><span class="t-pg">P.11</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.05</span>模块化编译与本地 RSA-2048 签名验签</span><span class="t-pg">P.07</span></div>
+  <div class="toc-row"><span><span class="t-ch">CH.10</span>常见故障排错矩阵与 10 问 FAQ</span><span class="t-pg">P.12</span></div>
+</div>
+
+<h2>为什么必须做「编译期模块化裁剪」？</h2>
+<p>随着魔改固件功能不断增多（Ultra HDR、景深合成、2.4 亿像素、多重曝光、波形图、3D-LUT、4 通道自定义音效、LocalSend 无线快传等），如果把所有模块一锅端塞进机身，即使平时不用其中部分功能，也会占用大量 AP 可执行段（高达 <code>393 KB</code>）与静态内存（<code>122 KB</code>），同时引入额外的 CP 协处理器钩子与后台监听线程，导致部分用户体感发热量与待机耗电上升，且部分功能之间存在拍摄互斥。</p>
+<p><strong>A7R5 Studio Workbench</strong> 将整个编译链升级为真正的<strong>源码级模块化装配系统</strong>：你取消勾选的模块会被 <code>clang</code> 与补丁装配器<strong>物理剔除</strong>，连菜单描述符、动态重定位、后台线程与 CP 拦截钩子都不再编入最终的 <code>BODYDATA.DAT</code>——真正做到「用什么刷什么，不用就零代码、零钩子、零耗电」。</p>
+
+<h2>五步端到端工作流</h2>
+<div class="flow-strip">
+  <div class="flow-step"><div class="fs-num">STEP 01</div><div class="fs-title">首次信任准备</div><div class="fs-desc">原厂 4.00 机身仅需执行一次备份与研究公钥写入；已破解机身直接跳过。</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 02</div><div class="fs-title">裁剪所需模块</div><div class="fs-desc">在裁剪工坊选择预设或手选模块，查看耦合、互斥与热功耗评分。</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 03</div><div class="fs-title">离线编译验签</div><div class="fs-desc">本机 clang + Python 编译、ext2 校验、RSA 签名并独立明文回读验签。</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 04</div><div class="fs-title">安全写入 SD 卡</div><div class="fs-desc">零 ._ 污染写入 Slot 1 根目录 + 全量 SHA-256 回读 + 一键同步配套卡文件。</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 05</div><div class="fs-title">相机升级与诊断</div><div class="fs-desc">插卡执行索尼官方菜单更新，拍完连回工作台直读机内运行日志。</div></div>
+</div>
+
+<h2>不可突破的四大硬件安全底线（工作台与固件双层锁定）</h2>
+<div class="grid-2">
+  <div class="card tint">
+    <div class="card-title">1. 视频引擎 AVCAM 100% 逐字节原厂</div>
+    <p style="margin:0;font-size:8pt;color:#475569;">任何裁剪方案都不修改 <code>av-cam.bin</code>（SHA-256 永久锁定 <code>98eabb39...</code>），彻底杜绝录影死机或 USB 存取卡死。</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">2. 机械快门与前帘硬锁物理上限</div>
+    <p style="margin:0;font-size:8pt;color:#475569;">机械快门与电子前帘永久硬锁 <code>≤ 1/8000 s</code> 与 <code>≤ 10 fps</code>；电子 <code>1/25600 s</code> 强制与 <code>RAW 12-bit</code> 耦合防过曝。</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">3. 电池充电 / 温控 / 低电关机原厂保护</div>
+    <p style="margin:0;font-size:8pt;color:#475569;">日常解限三件套仅恢复副厂电池百分比与屏蔽提示弹窗，绝不触碰充放电电流限制、过温保护与低电关机阈值。</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">4. 私钥绝对离线 · 不含原厂受版权二进制</div>
+    <p style="margin:0;font-size:8pt;color:#475569;">工作台不联网上传任何密钥或机身备份；所有原厂 4.00 / A7CR 2.01 固件均须由用户合法自备并仅在本地处理。</p>
+  </div>
+</div>
+
+<div class="callout warn" style="margin-top:3mm;">
+  <strong class="ctitle">风险提示与免责声明</strong>
+  本软件与固件项目为开源社区研究工程，与索尼公司（Sony Corporation）无任何隶属或授权关系。固件编译、签名与刷写存在设备无法启动的风险，请务必在电池满电、已完整留存原机 <code>cnflasha1.img</code> 备份的前提下操作并自行承担风险。
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">02 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.01 安装体检</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.01 安装部署与环境体检</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.01</div>
+  <div class="chap-title-wrap">
+    <h1>安装部署与 macOS / Windows 环境体检</h1>
+    <div class="chap-sub">Cross-Platform Setup, Toolchain Doctor &amp; Dual-OS Packaging</div>
+  </div>
+</div>
+
+<p><strong>A7R5 Studio Workbench</strong> 采用 Electron + React 桌面外壳与跨平台 Python/Clang 固件编译内核，macOS 与 Windows 界面、功能与检验标准完全一致。启动默认进入<strong>「0. 新手向导与全景」</strong>，把<strong>「第 1 步：首次信任写入、原机备份与救砖引导」</strong>置顶在最前方，随后一屏直观呈现本机工具链、密钥与原厂 4.00 底包的就绪状态，缺哪一项可直接点击官网下载或一键自动完成。</p>
+
+<div class="shot-box med">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/guide.png" alt="Guided 5-Step Wizard" />
+  <div class="shot-cap"><strong>图 1-1：0. 新手向导与全景（Ver. 4.47 实机截图）</strong><span>5 步进度条 · 首次写入/备份/救砖置顶 · 一键 pip / 密钥 / 原厂 4.00 DAT 解包</span></div>
+</div>
+
+<h2>双平台依赖安装对照表</h2>
+<table>
+  <thead>
+    <tr><th style="width:18%;">运行平台</th><th style="width:28%;">桌面端启动方式</th><th style="width:54%;">本地编译工具链准备命令</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>macOS 13+</strong><br/><span style="color:#64748b;">Apple Silicon &amp; Intel</span></td>
+      <td>双击运行 <code>A7R5 Studio Workbench.app</code> 或打开 <code>.dmg</code> 拖入「应用程序」；源码模式执行 <code>npm run dev</code></td>
+      <td><code>xcode-select --install</code><br/><code>brew install llvm e2fsprogs python</code><br/><code>pip3 install pyelftools capstone pycryptodome cryptography numpy</code></td>
+    </tr>
+    <tr>
+      <td><strong>Windows 10 / 11</strong><br/><span style="color:#64748b;">64 位 (x64)</span></td>
+      <td>运行 <code>Setup.exe</code> 安装版，或直接双击免安装 <code>Portable.exe</code> 便携版；源码模式执行 <code>npm run dev</code></td>
+      <td><code>winget install OpenJS.NodeJS.LTS Python.Python.3.12 LLVM.LLVM</code><br/><code>pip install pyelftools capstone pycryptodome cryptography numpy</code><br/><span style="color:#047857;">* Windows 无需安装 e2fsck 或 openssl.exe，引擎自动切换纯 Python 逐字节 ext2 回读校验与 cryptography 独立验签！</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>五项自动体检指标说明</h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">自动识别与零配置优先</div>
+    <ul style="margin:0;font-size:8pt;">
+      <li><strong>Python 构建环境</strong>：自动优先定位 <code>a7r5-rea/.venv</code> 或系统 Python，同时验证 5 个核心二进制/密码学库是否齐备。</li>
+      <li><strong>Clang 交叉编译器</strong>：同时用于编译 AArch64 (AP) 与 ARMv7 Thumb (CP) 裸机目标文件，macOS / Windows 通用。</li>
+      <li><strong>ext2 分区校验器</strong>：macOS 运行只读 <code>e2fsck -fn</code> + 纯 Python 读回双保险；Windows 自动使用内置纯 Python ext2 读回校验。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">源码与原厂输入路径</div>
+    <ul style="margin:0;font-size:8pt;">
+      <li><strong>firmware/r5 目录</strong>：包含 <code>build.py</code> 与 <code>features.py</code> 的固件源码根目录，若未自动找到可在编译台手动点选。</li>
+      <li><strong>原厂 4.00 inputs.json（免命令行）</strong>：在首页或编译台直接点击<strong>「选择原厂 4.00 DAT 一键解包」</strong>，内置纯 Python 引擎（<code>electron/stock_prep.py</code>）自动完成解密、9 项 SHA-256 验签并生成 <code>inputs.json</code>。</li>
+      <li><strong>仅使用 SD 刷写或 Fn 配置台</strong>：即使电脑尚未装 Clang，仍可直接离线使用 SD 卡刷写、日志阅读与 3 页 Fn 编辑器！</li>
+    </ul>
+  </div>
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">03 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.02 模块裁剪</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.02 模块裁剪工坊与场景预设</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.02</div>
+  <div class="chap-title-wrap">
+    <h1>模块裁剪工坊与六大场景预设</h1>
+    <div class="chap-sub">Modular Feature Matrix, Thermal Gauge &amp; Real Compiled Benchmarks</div>
+  </div>
+</div>
+
+<p>启动软件后默认进入<strong>「模块裁剪工坊」</strong>。页面顶部左侧为 6 套一键场景预设，右侧为<strong>实时机身发热量与功耗预估仪</strong>；下方将 19 项功能清晰划分为 6 大类别，点击任意非必选模块卡片即可实时开关并重算耦合、冲突与热功耗评分。</p>
+
+<div class="shot-box med">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/matrix.png" alt="Modular Feature Matrix" />
+  <div class="shot-cap"><strong>图 2-1：模块裁剪工坊主界面（顶部实时热负荷条 + 耦合子系统状态 + 分类开关卡片）</strong><span>热负荷 41/100 · 清凉均衡</span></div>
+</div>
+
+<h2>六大一键场景预设与真实编译实测数据对照</h2>
+<p>下表结合真实 <code>clang</code> 链接器与 <code>build.py</code> 编译输出数据，帮助你根据主要拍摄题材一步选定最冷静省电的固件组合：</p>
+<table class="compact">
+  <thead>
+    <tr>
+      <th style="width:17%;">预设名称</th>
+      <th style="width:8%;">模块数</th>
+      <th style="width:13%;">热负荷评级</th>
+      <th style="width:13%;">AP 代码 / 内存</th>
+      <th style="width:10%;">需 A7CR？</th>
+      <th style="width:39%;">核心内容与推荐人群</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>冰凉省电纯净版</strong></td>
+      <td><code>5/19</code></td>
+      <td><span class="badge b-ice">6/100 冰凉</span></td>
+      <td><code>81 KB</code> / <code>39 KB</code><br/><span style="color:#059669;">体积 -79.4%</span></td>
+      <td><strong>否</strong>（单文件）</td>
+      <td>仅保留滤镜/画幅基座 + 副厂头放行 + 半按高清 HD60 + 3 页 Fn + 日常解限三件套。零计算后台线程、零音频轮询、续航最强。</td>
+    </tr>
+    <tr>
+      <td><strong>体育生态极速连拍版</strong></td>
+      <td><code>8/19</code></td>
+      <td><span class="badge b-ice">19/100 冰凉</span></td>
+      <td><code>~140 KB</code></td>
+      <td>是</td>
+      <td>AI Auto + 副厂放行/矫正 + HD60 + 智能电子快门(1/25600) + RAW 12b + 电子 Hi++ 加速；彻底裁掉互斥计算摄影，追焦连拍最冷静。</td>
+    </tr>
+    <tr>
+      <td><strong>日常街拍轻享版</strong></td>
+      <td><code>10/19</code></td>
+      <td><span class="badge b-cool">41/100 清凉</span></td>
+      <td><code>~257 KB</code></td>
+      <td>是</td>
+      <td>滤镜 + AI Auto + HD60 + 屏幕校色 + 旁轴亮线 + 4 通道音效 + 3 页 Fn + LocalSend 快传 + 解限三件套，日常扫街极顺手。</td>
+    </tr>
+    <tr>
+      <td><strong>电影机视频创作者版</strong></td>
+      <td><code>11/19</code></td>
+      <td><span class="badge b-warm">51/100 中高</span></td>
+      <td><code>378 KB</code> / <code>114 KB</code></td>
+      <td>是</td>
+      <td>Big 6 + 硬件 17³ 3D-LUT + 波形图 V2 + 全界面水平仪 + 像素测光色温 + 录像启停音 + LocalSend，专为视频监看与稳定录影裁剪。</td>
+    </tr>
+    <tr>
+      <td><strong>风光计算摄影满血版</strong></td>
+      <td><code>14/19</code></td>
+      <td><span class="badge b-warm">73/100 中高</span></td>
+      <td><code>~387 KB</code></td>
+      <td>是</td>
+      <td>全套机内计算摄影（Ultra HDR / 夜景 HDR / 景深合成 / 2.4 亿高像素 / 重曝 / 旁轴裁切）+ 校色 + LocalSend，裁掉互斥连拍模块。</td>
+    </tr>
+    <tr>
+      <td><strong>Ver. 4.47 全功能旗舰版（基线 R5 4.85）</strong></td>
+      <td><code>19/19</code></td>
+      <td><span class="badge b-hot">100/100 满血</span></td>
+      <td><code>395 KB</code> / <code>120 KB</code></td>
+      <td>是</td>
+      <td>全部 19 项功能全开，同步上游 R5 4.85（DCL3 v3 12 路校色 + ADAM KP14/15 + Plan-B 960 槽波形图），通过全链路离线与 Unicorn 71/71 验证。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout ok">
+  <strong class="ctitle">阅读右上角「机身发热量与功耗预估仪」</strong>
+  预估仪将总负荷拆分为<strong>待机额外功耗指数（占 35%）</strong>与<strong>活跃拍摄/录影热负荷（占 65%）</strong>，并对互斥模块按真实峰值包络计算而非机械相加。底部的三个胶囊标签还会实时显示「后台抓拍调度器」「14b ARW/JPEG 引擎」与「A7CR 2.01 供体」是否被自动引入或已彻底剥离。
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">04 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.03 模块清单</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.03 19 项模块完整速查表</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.03</div>
+  <div class="chap-title-wrap">
+    <h1>19 项功能模块完整参数与功耗速查表</h1>
+    <div class="chap-sub">Complete 19-Module Technical Specification, Power, Hooks &amp; SD Asset Matrix</div>
+  </div>
+</div>
+
+<p>本表直接由工作台与固件编译器共享的权威清单 <code>firmware/r5/features.py</code> 自动生成，列出每一项模块的菜单 MID、热力等级、待机/活跃估算功耗（mW）、CP 协处理器钩子数、AP 代码体积（KB）及配套 SD 卡文件要求。</p>
+
+<table class="ultra">
+  <thead>
+    <tr>
+      <th style="width:4%;">#</th>
+      <th style="width:22%;">模块名称 / ID</th>
+      <th style="width:13%;">所属分类</th>
+      <th style="width:14%;">菜单 MID</th>
+      <th style="width:11%;">热力等级</th>
+      <th style="width:11%;">待机/活跃 mW</th>
+      <th style="width:11%;">CP钩子 / RX</th>
+      <th style="width:14%;">配套卡文件</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td style='font-family:monospace;'>01</td><td><strong>核心基座</strong> <span class="badge b-dark">必选</span> <span style='color:#64748b;font-size:6.3pt;'>(core_base)</span></td><td>核心基座</td><td style='font-family:monospace;'>0x635</td><td><span class="badge b-ice">0 · 零发热</span></td><td style='font-family:monospace;'>2 / 10</td><td style='font-family:monospace;'>6 / 68K</td><td style='font-family:monospace;font-size:6.4pt;'>R5NATIVE.BIN</td></tr><tr><td style='font-family:monospace;'>02</td><td><strong>AI Auto 对焦</strong> <span style='color:#64748b;font-size:6.3pt;'>(ai_auto_af)</span></td><td>对焦与画质</td><td style='font-family:monospace;'>—</td><td><span class="badge b-cool">1 · 低热</span></td><td style='font-family:monospace;'>0 / 45</td><td style='font-family:monospace;'>5 / 18K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>03</td><td><strong>副厂头放行</strong> <span style='color:#64748b;font-size:6.3pt;'>(third_party_lens_unlock)</span></td><td>对焦与画质</td><td style='font-family:monospace;'>—</td><td><span class="badge b-ice">0 · 零发热</span></td><td style='font-family:monospace;'>0 / 0</td><td style='font-family:monospace;'>1 / 0K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>04</td><td><strong>副厂矫正</strong> <span style='color:#64748b;font-size:6.3pt;'>(lens_wb_cal)</span></td><td>对焦与画质</td><td style='font-family:monospace;'>0x638</td><td><span class="badge b-ice">0 · 零发热</span></td><td style='font-family:monospace;'>2 / 5</td><td style='font-family:monospace;'>2 / 12K</td><td style='font-family:monospace;font-size:6.4pt;'>LENSWB.BIN</td></tr><tr><td style='font-family:monospace;'>05</td><td><strong>半按高清 HD60</strong> <span style='color:#64748b;font-size:6.3pt;'>(s1_hires_hd60)</span></td><td>对焦与画质</td><td style='font-family:monospace;'>0x642</td><td><span class="badge b-cool">1 · 低热</span></td><td style='font-family:monospace;'>0 / 55</td><td style='font-family:monospace;'>2 / 6K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>06</td><td><strong>屏幕校色</strong> <span style='color:#64748b;font-size:6.3pt;'>(dcal_lcd)</span></td><td>对焦与画质</td><td style='font-family:monospace;'>0x641</td><td><span class="badge b-ice">0 · 零发热</span></td><td style='font-family:monospace;'>0 / 12</td><td style='font-family:monospace;'>13 / 11K</td><td style='font-family:monospace;font-size:6.4pt;'>DCAL.BIN</td></tr><tr><td style='font-family:monospace;'>07</td><td><strong>电影机 Big6+LUT</strong> <span style='color:#64748b;font-size:6.3pt;'>(cinema_mlut)</span></td><td>电影机视频与监看</td><td style='font-family:monospace;'>0x09b, 0x1f5, 0x43c</td><td><span class="badge b-cool">1 · 低热</span></td><td style='font-family:monospace;'>0 / 75</td><td style='font-family:monospace;'>10 / 9K</td><td style='font-family:monospace;font-size:6.4pt;'>SLOG3_FalseColor_ARRI.cube</td></tr><tr><td style='font-family:monospace;'>08</td><td><strong>波形图+水平仪</strong> <span style='color:#64748b;font-size:6.3pt;'>(waveform_v2)</span></td><td>电影机视频与监看</td><td style='font-family:monospace;'>0x443, 0x446</td><td><span class="badge b-cool">1 · 低热</span></td><td style='font-family:monospace;'>0 / 75</td><td style='font-family:monospace;'>5 / 20K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>09</td><td><strong>像素测光色温</strong> <span style='color:#64748b;font-size:6.3pt;'>(spot_meter)</span></td><td>电影机视频与监看</td><td style='font-family:monospace;'>0x63d</td><td><span class="badge b-cool">1 · 低热</span></td><td style='font-family:monospace;'>5 / 40</td><td style='font-family:monospace;'>2 / 18K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>10</td><td><strong>机内 Ultra HDR</strong> <span style='color:#64748b;font-size:6.3pt;'>(ultra_hdr)</span></td><td>机内计算摄影</td><td style='font-family:monospace;'>0x63b</td><td><span class="badge b-hot">3 · 高热</span></td><td style='font-family:monospace;'>15 / 260</td><td style='font-family:monospace;'>0 / 96K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>11</td><td><strong>智能景深合成</strong> <span style='color:#64748b;font-size:6.3pt;'>(focus_stack)</span></td><td>机内计算摄影</td><td style='font-family:monospace;'>0x63f</td><td><span class="badge b-hot">3 · 高热</span></td><td style='font-family:monospace;'>5 / 230</td><td style='font-family:monospace;'>0 / 32K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>12</td><td><strong>2.4亿高像素</strong> <span style='color:#64748b;font-size:6.3pt;'>(pixel_shift_240m)</span></td><td>机内计算摄影</td><td style='font-family:monospace;'>0x640</td><td><span class="badge b-hot">3 · 高热</span></td><td style='font-family:monospace;'>5 / 310</td><td style='font-family:monospace;'>0 / 34K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>13</td><td><strong>旁轴亮线裁切</strong> <span style='color:#64748b;font-size:6.3pt;'>(rangefinder_crop)</span></td><td>机内计算摄影</td><td style='font-family:monospace;'>0x63c</td><td><span class="badge b-cool">1 · 低热</span></td><td style='font-family:monospace;'>5 / 65</td><td style='font-family:monospace;'>0 / 20K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>14</td><td><strong>多重曝光叠图</strong> <span style='color:#64748b;font-size:6.3pt;'>(multi_exposure)</span></td><td>机内计算摄影</td><td style='font-family:monospace;'>0x63e</td><td><span class="badge b-warm">2 · 中热</span></td><td style='font-family:monospace;'>5 / 190</td><td style='font-family:monospace;'>0 / 26K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>15</td><td><strong>电子快门+连拍加速</strong> <span style='color:#64748b;font-size:6.3pt;'>(eshutter_burst_raw)</span></td><td>速度与快门解限</td><td style='font-family:monospace;'>0x643, 0x644</td><td><span class="badge b-warm">2 · 中热</span></td><td style='font-family:monospace;'>0 / 140</td><td style='font-family:monospace;'>9 / 14K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>16</td><td><strong>4通道自定义音效</strong> <span style='color:#64748b;font-size:6.3pt;'>(custom_audio_4ch)</span></td><td>交互、音效与无线</td><td style='font-family:monospace;'>0x636–63a, 0x645–648</td><td><span class="badge b-cool">1 · 低热</span></td><td style='font-family:monospace;'>12 / 35</td><td style='font-family:monospace;'>4 / 58K</td><td style='font-family:monospace;font-size:6.4pt;'>*.R5S</td></tr><tr><td style='font-family:monospace;'>17</td><td><strong>3页滑动 Fn</strong> <span style='color:#64748b;font-size:6.3pt;'>(fn_3pages)</span></td><td>交互、音效与无线</td><td style='font-family:monospace;'>—</td><td><span class="badge b-ice">0 · 零发热</span></td><td style='font-family:monospace;'>0 / 10</td><td style='font-family:monospace;'>0 / 22K</td><td style='font-family:monospace;font-size:6.4pt;'>FN3CFG.BIN</td></tr><tr><td style='font-family:monospace;'>18</td><td><strong>LocalSend 无线快传</strong> <span style='color:#64748b;font-size:6.3pt;'>(localsend_wifi)</span></td><td>交互、音效与无线</td><td style='font-family:monospace;'>0x649</td><td><span class="badge b-hot">3 · 高热</span></td><td style='font-family:monospace;'>0 / 240</td><td style='font-family:monospace;'>0 / 30K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr><tr><td style='font-family:monospace;'>19</td><td><strong>日常解限三件套</strong> <span style='color:#64748b;font-size:6.3pt;'>(qol_unlocks)</span></td><td>交互、音效与无线</td><td style='font-family:monospace;'>—</td><td><span class="badge b-ice">0 · 零发热</span></td><td style='font-family:monospace;'>0 / 0</td><td style='font-family:monospace;'>0 / 0K</td><td style='font-family:monospace;font-size:6.4pt;'>—</td></tr>
+  </tbody>
+</table>
+
+<div class="grid-2" style="margin-top:2.5mm;">
+  <div class="callout" style="margin:0;">
+    <strong class="ctitle">零发热「纯静态补丁」推荐常开清单</strong>
+    <code>third_party_lens_unlock</code>（副厂头放行，4 字节）与 <code>qol_unlocks</code>（副厂电池百分比 + 去弹窗 + 解卡速）属于纯静态常量/分支修改，<strong>0 mW 耗电、0 后台线程、0 KB 额外运行代码</strong>，几乎所有用户都推荐保持勾选。
+  </div>
+  <div class="callout warn" style="margin:0;">
+    <strong class="ctitle">高算力 / 射频模块按需开启建议</strong>
+    标注为 <span class="badge b-hot">3 · 高热</span> 的 4 项模块（<code>ultra_hdr</code>、<code>focus_stack</code>、<code>pixel_shift_240m</code>、<code>localsend_wifi</code>）在关闭档位时均已通过 Futex 深度休眠控制待机耗电，但<strong>启用拍摄/合成/Wi-Fi 传输时</strong>会显著推高机身温度。不常用某项时直接从固件中裁掉最省心。
+  </div>
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">05 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.04 耦合降温</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.04 耦合、互斥与降温指南</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.04</div>
+  <div class="chap-title-wrap">
+    <h1>依赖耦合、拍摄互斥矩阵与机身降温指南</h1>
+    <div class="chap-sub">Coupling Engine, Runtime Conflict Matrix &amp; Camera Thermal Optimization Playbook</div>
+  </div>
+</div>
+
+<p>工作台内置与 Python 编译核心逐项对齐的<strong>依赖/耦合/互斥规则引擎</strong>（每次版本打包均经自动化一致性测试验证），在刷机前就把潜在冲突与发热风险可视化呈现给你。</p>
+
+<h2>1. 六条底层自动耦合规则（工作台自动维护，绝不误配）</h2>
+<table>
+  <thead>
+    <tr><th style="width:26%;">耦合模块组</th><th style="width:16%;">耦合类型</th><th style="width:58%;">工程原因与自动处理机制</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>核心基座 <code>core_base</code></strong></td>
+      <td><span class="badge b-dark">永久必选</span></td>
+      <td>承载 AP 扩展段、1 Hz Futex 休眠循环、30 槽滤镜、FL2/FL3 内存自愈与 8 档画幅基础设施，不可取消勾选。</td>
+    </tr>
+    <tr>
+      <td><strong>智能电子快门 + RAW 14/12b + Hi++</strong><br/><code>eshutter_burst_raw</code></td>
+      <td><span class="badge b-orange">原子安全绑定</span></td>
+      <td>IMX451E 传感器 12-bit 4H 行曝光下限为 <code>36.75 µs</code>（支持精准 <code>1/25600 s</code>），而 14-bit 下限为 <code>68.61 µs</code>（封顶 <code>1/16000 s</code>）。强绑定在一起彻底防止未选 12-bit 误超速过曝。</td>
+    </tr>
+    <tr>
+      <td><strong>计算摄影后台核心 &amp; 14b 引擎</strong><br/><code>comp_worker_core</code> / <code>comp_jpeg_engine</code></td>
+      <td><span class="badge b-cool">按需自动挂接</span></td>
+      <td>只要勾选 <code>ultra_hdr</code> / <code>focus_stack</code> / <code>pixel_shift_240m</code> / <code>rangefinder_crop</code> / <code>multi_exposure</code> / <code>spot_meter</code> / <code>localsend_wifi</code> 任一项即自动编入；<strong>全部取消时彻底剥离</strong>，直省 85+ KB 代码与整个后台抓拍线程！</td>
+    </tr>
+    <tr>
+      <td><strong>Cinema Line Big 6 + 17³ 3D-LUT</strong><br/><code>cinema_mlut</code></td>
+      <td><span class="badge b-cool">功能强耦合</span></td>
+      <td>同步启用 Big 6 电影机主屏、AP 11 项 LUT 菜单/自定义键、CP Task 171 DMAC-5 硬件管线与冷启动自动建目录 <code>/usr/data/lut/AAA</code>。</td>
+    </tr>
+    <tr>
+      <td><strong>波形图 V2 + 全界面水平仪</strong><br/><code>waveform_v2</code></td>
+      <td><span class="badge b-cool">共享渲染段</span></td>
+      <td>共用 <code>wfm2_ap</code> / <code>wfm2_cp</code> 渲染与测光管线；取消勾选后彻底移除 CP 侧 3 路 VSYNC/VDF/Notify 高频钩子，大幅降低取景负载。</td>
+    </tr>
+    <tr>
+      <td><strong>AI Auto 对焦 <code>ai_auto_af</code></strong></td>
+      <td><span class="badge b-warm">外部供体约束</span></td>
+      <td>勾选时强制检查原厂 <code>A7CR 2.01 BODYDATA.DAT</code>；取消勾选时自动跳过 <code>02c-af-port</code>、<code>default.nab</code> 与 <code>DmmCfg</code> 补丁，<strong>单份 R5 4.00 即可编译</strong>。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. 拍摄互斥冲突矩阵与协同增益</h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">拍摄时四向互斥（可同刷，但不能同时开）</div>
+    <ul style="font-size:7.9pt;margin:0;">
+      <li><strong><code>电子 Hi++ 加速</code> ↔ 五大计算写入器</strong>（<code>Ultra HDR</code> / <code>景深合成</code> / <code>2.4亿像素</code> / <code>多重曝光</code> / <code>旁轴无损裁切</code>）：高速连拍期间禁止机内后台争抢 SD 总线与 CPU，机内开启一方会自动关闭冲突项。</li>
+      <li><strong>四大堆栈合成之间两两互斥</strong>：<code>Ultra HDR</code>、<code>景深合成</code>、<code>2.4亿高像素</code>、<code>多重曝光</code> 各自占用专属拍摄流程与文件格式约束（如 RAW+JPG / 对焦包围 / 像素转换），机内提供「锁死原因直出提示」。</li>
+      <li><strong>工作台建议</strong>：若你专注打鸟/体育连拍，直接不勾选计算摄影；反之若专注风光，直接裁掉 <code>Hi++</code>。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title">智能协同与高热组合预警</div>
+    <ul style="font-size:7.9pt;margin:0;">
+      <li><strong>联动增益：<code>Ultra HDR</code> + <code>LocalSend</code></strong> — 同时勾选时，LocalSend 的「边拍边传 (JPG)」会自动监听并直推机内刚合成完毕的 Ultra HDR 成片，手机相册秒点亮 HDR。</li>
+      <li><strong>联动增益：<code>3 页 Fn</code> + 已选模块</strong> — 仅将你勾选的模块写入 Fn 候选池与 <code>FN3CFG.BIN</code>，绝不出现点了没反应的死图标。</li>
+      <li><strong>高热预警：<code>3D-LUT</code> + <code>波形图 V2</code> + <code>LocalSend</code></strong> — 视频录影叠加波形图与 Wi-Fi 射频持续发热明显；工作台自动弹红色预警，建议长录时关闭 LocalSend。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3. 实战降温与续航优化策略（立竿见影降热 50%–85%）</h2>
+<div class="grid-3">
+  <div class="card tint">
+    <div class="card-title">策略 A：去掉不用却常驻轮询的模块</div>
+    <p style="margin:0;font-size:7.8pt;">如果你不常使用自定义快门/录像音，取消 <code>custom_audio_4ch</code> 可移除全部 4 路 CP 音频钩子与 250ms 连拍状态监听，待机唤醒直接回落至 1 Hz 深度睡眠。</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">策略 B：视频用户剥离静态重算力</div>
+    <p style="margin:0;font-size:7.8pt;">纯视频干活直接选「电影机视频创作者版」，裁掉 Ultra HDR / 景深 / 2.4 亿 / 重曝 / Hi++，彻底消除后台计算引擎占用并让长录更稳定冷静。</p>
+  </div>
+  <div class="card tint">
+    <div class="card-title">策略 C：夏日扫街用精简版</div>
+    <p style="margin:0;font-size:7.8pt;">高温户外长时间握持推荐「冰凉省电纯净版」或「日常街拍轻享版」；无线快传仅在需要传图时打开，用完选「关闭」即刻恢复 0 线程 0 射频耗电。</p>
+  </div>
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">06 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.05 编译签名</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.05 编译与本地签名台</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.05</div>
+  <div class="chap-title-wrap">
+    <h1>模块化编译与本地 RSA-2048 签名台</h1>
+    <div class="chap-sub">Offline Modular Compilation, 7-Stage Pipeline &amp; Cryptographic Verification</div>
+  </div>
+</div>
+
+<p>在裁剪工坊确定模块后，点击右上角<strong>「前往编译固件」</strong>进入编译台。所有编译、链接、分区校验、加密与签名均在你的本机离线完成，无需联网，私钥文件仅在签发阶段由本机 Python 只读加载。</p>
+
+<div class="shot-box med">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/builder.png" alt="Firmware Builder" />
+  <div class="shot-cap"><strong>图 5-1：编译与签名台（自动填充已识别路径 + 右侧 7 阶段流水线实时进度 + 底部控制台日志）</strong><span>支持一键中止与直接跳转刷写</span></div>
+</div>
+
+<h2>四步完成自定义固件打包</h2>
+<ol style="font-size:8.3pt;">
+  <li><strong>核对原厂输入配置（<code>inputs.json</code>）</strong>：在首页或本页点<strong>「选择原厂 4.00 DAT 一键解包」</strong>自动生成并完成 9 项 SHA-256 验签；密钥支持一键从 <code>gamelab.phd</code> 按需拉取校验（仓库与安装包零内置私钥）。</li>
+  <li><strong>确认供体状态</strong>：若启用了 <code>AI Auto</code>，需选择原厂 A7CR 2.01 <code>BODYDATA.DAT</code> 与缓存目录（首次提取后自动复用缓存，后续编译只需不到 1 秒）；若未勾选 AI Auto，此栏自动隐藏。</li>
+  <li><strong>填写目标版本号</strong>：支持自由自定义 <code>4.01–9.99</code>（强制严格高于官方 <code>4.00</code>，升级时请高于机身当前版本号，如 <code>4.46 → 4.47</code>）。</li>
+  <li><strong>选择构建阶段并启动</strong>：日常刷机选择<strong>「完整打包并签名 (生成 BODYDATA.DAT)」</strong>；开发者仅测代码时可选「仅编译校验组件」。点击橙色按钮后，右侧流水线会实时亮起绿勾并显示各阶段耗时。</li>
+</ol>
+
+<h2>七大构建与自检阶段说明</h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:20%;">阶段标识</th><th style="width:12%;">耗时参考</th><th style="width:68%;">执行的构建与安全断言</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>01-ap</code></td><td>3–7 秒</td><td>按勾选清单生成 <code>r5_feature_config.h</code>，仅编译已选模块与零开销桩，动态计算菜单/RELA/Fn，严格校验「反向补丁逐字节还原原厂基线」。</td></tr>
+    <tr><td><code>02-cp</code></td><td>~1.3 秒</td><td>编译 CP 常驻区 + 滤镜/画幅/可选音频页，计算 CRC32；关闭音效时跳过全部 4 路 CP 音频拦截钩子。</td></tr>
+    <tr><td><code>02b-waveform-v2</code></td><td>0.2–0.9 秒</td><td>按勾选状态精准挂载 Plan-B 960 槽波形图、DCL3 v3 12 路校色、17³ 3D-LUT、HD60、智能电子快门与副厂头解锁钩子；全关时整阶段跳过。</td></tr>
+    <tr><td><code>02c-af-port</code></td><td>~0.3 秒</td><td>仅在勾选 AI Auto 时运行，基于内嵌自包含配方 <code>af_recipes.json.xz</code> 移植 A7CR 2.01 主体识别（免外部 A7R5-Toolbox）；未勾选时自动跳过。</td></tr>
+    <tr><td><code>03-retained</code></td><td>~2.3 秒</td><td>保持 <code>AVCAM</code> 100% 原厂、按 <code>qol_unlocks</code> 开关编译 <code>libmpr.so</code>，并重建 70 个图标资源文件。</td></tr>
+    <tr><td><code>04-partitions</code></td><td>3–5 秒</td><td>将组件无损写入 <code>nflasha3/5/8/15</code>，macOS 执行 <code>e2fsck -fn</code> + Python 回读双检，Windows 执行纯 Python 全量 inode 回读校验。</td></tr>
+    <tr><td><code>05-package</code></td><td>~18 秒</td><td>流式组装 TAR 覆盖层、加密 FDAT、使用本机私钥 RSA-2048 签名，随后<strong>独立完整解密明文并用公钥双库验签</strong>，输出 <code>BODYDATA.DAT</code> 与 <code>verification.json</code>。</td></tr>
+  </tbody>
+</table>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">07 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.06 SD 刷写</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.06 SD 卡安全刷写与日志诊断</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.06</div>
+  <div class="chap-title-wrap">
+    <h1>跨平台 SD 卡安全刷写、资源包与日志直读</h1>
+    <div class="chap-sub">Zero-Metadata BODYDATA.DAT Writer, Modular Asset Sync &amp; Live Camera Log Viewer</div>
+  </div>
+</div>
+
+<p>编译完成后点击回执中的<strong>「直接刷入 SD 卡」</strong>（或直接切换左侧「SD 卡安全刷写」），工作台每 6 秒自动扫描 macOS <code>/Volumes/*</code> 与 Windows 可移动存储设备，自动标出带 <code>DCIM / PRIVATE</code> 目录的 <strong>Sony 相机卡</strong>，并一览卡上现有固件、滤镜包、音效数量与诊断日志。</p>
+
+<div class="shot-box">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/flasher.png" alt="SD Flasher" />
+  <div class="shot-cap"><strong>图 6-1：SD 卡安全刷写与诊断台（双卡槽自动识别 + 安全写入验签 + 配套文件一键同步 + 机内日志直读）</strong><span>已接入 2 张 Sony 卡</span></div>
+</div>
+
+<h2>三大核心防坑与提效功能</h2>
+<div class="grid-3">
+  <div class="card">
+    <div class="card-title">1. 零 ._ 污染安全写入 + 全量回读</div>
+    <p style="margin:0;font-size:7.8pt;">macOS 直接用 Finder 拖入 <code>BODYDATA.DAT</code> 会产生隐藏文件 <code>._BODYDATA.DAT</code>，导致索尼相机直接报错<strong>「文件版本不正确」</strong>。工作台在写入前自动核验 UFU 魔数，写入时强制清除 <code>._*</code> 与 xattr、执行 <code>fsync</code> 落盘，随后<strong>全量回读 SD 卡 720 MB 文件计算 SHA-256 逐字节比对</strong>，完全一致后才提示成功，并支持一键安全弹出。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">2. 按已选模块同步配套 SD 卡文件</div>
+    <p style="margin:0;font-size:7.8pt;">点击右侧紫色按钮<strong>「同步配套文件到已选 SD 卡」</strong>，工作台会自动读取你当前的裁剪方案，只拷贝真正需要的文件到卡根目录：30 槽滤镜包 <code>R5NATIVE.BIN</code>、按模块定制好的 <code>FN3CFG.BIN</code>、新版 <strong>864 B DCL3 v3</strong> 校色档 <code>DCAL.BIN</code>（自动拦截旧 800 B DCL2）、白平衡 <code>LENSWB.BIN</code>、音效 <code>*.R5S</code> 以及伪色 3D-LUT（自动放入 <code>/PRIVATE/SONY/PRO/LUT/</code>）。</p>
+  </div>
+  <div class="card">
+    <div class="card-title">3. 相机机内运行日志一键直读</div>
+    <p style="margin:0;font-size:7.8pt;">测试完新固件后将卡或相机连回电脑，底部日志区会自动列举卡根目录下的全部诊断日志——点一下即可在窗口内清晰查看，无需翻找隐藏路径：
+    <br/>• <code>R5SOUND.LOG</code>：4 通道音效与连拍切换日志
+    <br/>• <code>R5HDR.LOG</code>：Ultra HDR / 堆栈 / 测光诊断
+    <br/>• <code>R5LSEND.LOG</code>：LocalSend 发现与传输状态
+    <br/>• <code>R5AIRDROP.LOG</code>：QCA6174 NAN/BLE 探针</p>
+  </div>
+</div>
+
+<div class="callout ok" style="margin-top:2.5mm;">
+  <strong class="ctitle">相机端安全升级四步操作</strong>
+  ① 点击工作台「安全弹出」后拔线 → ② 确认该卡插入相机 <strong>SLOT 1（1 号卡槽）</strong>、电量 ≥ 50%、卸下竖拍手柄 → ③ 相机进入 <code>MENU → 设置 → 设置选项 → 版本 → 软件更新</code> 按提示确认 → ④ 升级期间屏幕黑屏约 3–5 分钟、红灯闪烁属正常现象，<strong>切勿拔电池</strong>，等待自动重启完成即可！
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">08 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.07 Fn 配置</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.07 3 页 Fn 配置台</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.07</div>
+  <div class="chap-title-wrap">
+    <h1>模块联动 3 页 36 槽 Fn 配置台 (FN3CFG.BIN)</h1>
+    <div class="chap-sub">Module-Aware 3-Page (36-Slot) Still &amp; Movie Fn Menu Studio</div>
+  </div>
+</div>
+
+<p>当你的裁剪方案开启了<strong>「3 页 36 槽触控滑动 Fn 菜单」</strong>后，可以直接在工作台内可视化编排全部 3 页 × 12 槽 = 36 个快捷键（静止照片与动态视频两套完全独立），无需再打开网页或手动修改二进制文件。</p>
+
+<div class="shot-box">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/fn3.png" alt="FN3 Studio" />
+  <div class="shot-cap"><strong>图 7-1：3 页 Fn 配置台（左侧 2×6 相机真机网格预览，右侧 80+ 项模块联动实时搜索功能池）</strong><span>仅显示已勾选的魔改模块</span></div>
+</div>
+
+<h2>核心操作指南</h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">可视化编排与自动防死槽</div>
+    <ol style="font-size:8pt;margin:0;">
+      <li>顶部切换<strong>「静止照片 Fn」</strong>或<strong>「动态视频 Fn」</strong>，并在右侧切换 <code>Fn 1/3</code>、<code>Fn 2/3</code>、<code>Fn 3/3</code> 三页。</li>
+      <li>在 2×6 网格中点选任意待修改格子（橙色高亮框），再于右侧功能池搜索中文名或十六进制 ID（如 <code>0x649</code> LocalSend、<code>0x63b</code> HDR）单击即可完成替换。</li>
+      <li><strong>模块强联动</strong>：若你在裁剪工坊取消了某项魔改功能（如未选景深合成或 LocalSend），右侧功能池会自动将其过滤隐藏；点击右上角<strong>「按已选模块自动排布」</strong>即可一键重排第 2 页，彻底杜绝空槽或无效图标。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="card-title">导出、导入、覆写第 1 页与重置</div>
+    <ul style="font-size:8pt;margin:0;">
+      <li><strong>直写 SD 卡</strong>：直接生成带完整 IEEE CRC32 校验的 <code>320 B</code> <code>FN3CFG.BIN</code> v3 文件并写入当前选中的 SD 卡根目录；相机下次冷启动（拔电池或彻底关机重开）自动导入至机内 eMMC 永久生效。</li>
+      <li><strong>启用第 1 页自定义覆写</strong>：默认勾选。它在内存中接管第 1 页显示，<strong>绝不篡改索尼机身原厂 NVRAM</strong>；取消勾选则第 1 页继续沿用你在相机菜单里设置的原厂布局。</li>
+      <li><strong>写 0B 重置档到卡</strong>：若想一键恢复固件默认 3 页排布，点击右下角「写 0B 重置档到卡」，冷启动相机即刻复原。</li>
+    </ul>
+  </div>
+</div>
+
+<div class="callout" style="margin-top:2.5mm;">
+  <strong class="ctitle">相机端切页手势小贴士</strong>
+  按相机 <code>Fn</code> 键呼出快捷菜单后，用手指在 LCD 屏幕上<strong>左右滑动</strong>，或按机身 <strong><code>Trash / C4</code>（垃圾桶）物理键</strong>，即可在 <code>Fn 1/3 → Fn 2/3 → Fn 3/3</code> 之间流畅循环切换，底栏原生字体会同步显示当前页码（录影时自动保留 <code>REC</code> 指示不被遮挡）。
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">09 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.08 首次救砖</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.08 首次解锁与救砖指南</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.08</div>
+  <div class="chap-title-wrap">
+    <h1>首次信任环境写入、原机备份与救砖指南</h1>
+    <div class="chap-sub">First-Time Trust Setup (macOS &amp; Windows), Mandatory Backup &amp; RP2040 MODE5 Rescue</div>
+  </div>
+</div>
+
+<p>全新原厂 4.00 机身在首次安装自定义固件前，必须完成一次<strong>「首次原机备份 + 社区研究公钥写入」</strong>。如果你的机身之前已经刷过 <code>a7r5-rea</code>、<code>A7R5 Toolbox</code> 或本系列固件，则<strong>无需重复本页步骤</strong>，直接从第 2 章开始裁剪编译并插卡升级即可。</p>
+
+<div class="shot-box med">
+  <img src="file:///Users/arakiw/.gemini/antigravity/scratch/a7r5-studio-workbench/docs/manuals/assets/trust.png" alt="First-Time Trust Setup" />
+  <div class="shot-cap"><strong>图 8-1：首次信任环境与救砖引导页（支持 macOS / Windows 切换与一键复制命令）</strong><span>含四条刷机铁律与 MODE5 参考</span></div>
+</div>
+
+<h2>双平台首次准备流程对比</h2>
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title">macOS 首次准备（ArakiW/a7r5-rea · 含 Issue #4 修复）</div>
+    <ol style="font-size:7.9pt;margin:0;">
+      <li>安装依赖：<code>brew install uv llvm lld e2fsprogs libusb</code>。</li>
+      <li>拉取 <code>ArakiW/a7r5-rea</code> 并运行 <code>sh scripts/bootstrap.sh</code> 初始化环境。</li>
+      <li>锁紧私钥权限：<code>chmod 600 a7r5-dat-tool/keys/research-signing-private.pem</code>。</li>
+      <li>相机设 <code>USB 连接模式 = 大容量存储 (MSC)</code>、电池满电、直连 Mac 主板 USB 口，执行：<br/><code>.venv/bin/python -B scripts/trust_update/update_trust.py --engine kit</code></li>
+      <li><strong>立即异地保存</strong>生成的 <code>.local/trust-update-*/cnflasha1.img</code> 原机备份！</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="card-title">Windows 10/11 x64 首次准备流程</div>
+    <ol style="font-size:7.9pt;margin:0;">
+      <li>确认相机为原厂 4.00、满电 ≥ 80%、卸下竖拍手柄与无关存储卡、直连机箱主板后置 USB 口。</li>
+      <li>使用 Zadig 或社区驱动助手，为相机普通身份（<code>VID 054C / PID 0E0A</code>）与服务身份（<code>VID 054C / PID 0336</code>）绑定 <code>WinUSB</code> 驱动。</li>
+      <li>先执行完整原机只读备份并离线留存本机 <code>cnflasha1.img</code>。</li>
+      <li>写入社区研究公钥（<code>research-public.pem</code>，SHA-256 <code>7f65b296...858a</code>）并确认全分区回读校验一致。</li>
+      <li>完成后恢复普通存储模式，此后全部模块化升级均直接走本工作台的 SD 卡刷写流程。</li>
+    </ol>
+  </div>
+</div>
+
+<h2>RP2040-Zero MODE5 降级与异常救砖</h2>
+<div class="callout danger" style="margin-bottom:0;">
+  <strong class="ctitle">什么时候需要 MODE5？</strong>
+  ① 你之前刷过更高版本号（例如 <code>4.80</code>），现在想刷回 <code>4.40</code> 精简版或降级回<strong>原厂 4.00</strong>；② 测试极端组合遇到开机异常。<br/>
+  <strong>操作要点：</strong>通过成本仅十余元的 RP2040-Zero 串口线（详见 <code>ArakiW/a7r5-rea/a7r5-fastboot</code>）触发索尼维护模式 <strong>MODE5</strong>，相机将跳过版本号比较，直接从 <strong>SLOT 1 根目录</strong>强制刷入任意有效签名固件或索尼原厂 4.00 <code>BODYDATA.DAT</code>。切记：<strong>绝对不要把 A7CR 2.01 供体文件放进 A7R V 卡里刷写！</strong>
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">10 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab">CH.09 进阶打包</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.09 CLI 进阶与双端打包</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.09</div>
+  <div class="chap-title-wrap">
+    <h1>命令行进阶、自动化自测与双端发版</h1>
+    <div class="chap-sub">CLI Modular Builds, Parity Testing &amp; Automated macOS / Windows Distribution</div>
+  </div>
+</div>
+
+<p>除了图形化桌面界面，整套模块化构建引擎与工作台也完全支持终端脚本自动化与 CI 流水线，方便高级玩家批量产出不同精简版本或自行打包发布。</p>
+
+<h2>1. 终端直接生成模块化固件（macOS / Linux / Windows 通用）</h2>
+<pre># ① 查看全部 19 项模块、依赖耦合图与 6 大预设（JSON 输出）
+python3 -B firmware/r5/features.py --dump-catalog
+
+# ② 导出指定预设或自定义 JSON 清单（示例：冰凉省电纯净版，免 A7CR 供体！）
+python3 -B firmware/r5/features.py --preset ice_cool_pure &gt; ice_cool.json
+
+# ③ 一行完成编译、ext2 校验、RSA-2048 签名与明文回读验签
+python3 -B firmware/r5/build.py \
+  --inputs /path/to/inputs.json \
+  --features ice_cool.json \
+  --version 4.47 \
+  --stage all \
+  --output /path/to/build-ice-cool-out</pre>
+<p style="font-size:8pt;color:#475569;">若需启用 <code>ai_auto_af</code>（例如 <code>cinema_video</code> 或 <code>flagship_all</code> 预设），追加 <code>--a7cr-dat /path/to/A7CR_2.01.DAT --donor-cache /path/to/donor-cache</code> 并设置 <code>A7R5_TOOLBOX_CORE</code> 即可。</p>
+
+<h2>2. 工作台内置核心一致性测试（<code>npm run test:core</code>）</h2>
+<p>在 <code>a7r5-studio-workbench</code> 目录下执行 <code>npm run test:core</code>，会自动运行四项严格断言：</p>
+<div class="grid-2">
+  <div class="card tint">
+    <div class="card-title">前后端引擎 100% 一致性验证</div>
+    <ul style="font-size:7.9pt;margin:0;">
+      <li>逐一比对 JS <code>resolver.cjs</code> 与 Python <code>features.py</code> 在全部 6 套预设下的 <code>enabled_ids</code>、自动耦合子系统、热负荷分数与互斥对数量，确保所见即所编。</li>
+      <li>断言取消所有模块时仍强制锁定 <code>core_base</code> 且完全关闭后台算力线程。</li>
+    </ul>
+  </div>
+  <div class="card tint">
+    <div class="card-title">二进制协议与硬件扫描验证</div>
+    <ul style="font-size:7.9pt;margin:0;">
+      <li>验证 <code>FN3CFG.BIN</code> v3（320 B）包含 <code>0x649 LocalSend</code> 的编码/CRC32/解码回环一致。</li>
+      <li>验证裁剪方案自动过滤已禁用的自定义槽位，并实测跨平台存储卡扫描器输出。</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3. 打包 macOS (.dmg/.app) 与 Windows (.exe 安装/便携版)</h2>
+<div class="grid-2">
+  <div>
+    <h3>本地直接打包</h3>
+    <pre># 在 macOS 上生成 .app、.dmg 与 .zip（支持 arm64 + x64）
+cd a7r5-studio-workbench
+npm install
+npm run pack:mac   # 快速生成免安装 .app
+npm run dist:mac   # 生成正式 .dmg 与 .zip
+
+# Windows 10/11 PowerShell 打包安装版与便携版
+npm install
+npm run dist:win  # NSIS Setup + Portable .exe</pre>
+  </div>
+  <div>
+    <h3>GitHub Actions 云端自动双端构建</h3>
+    <pre># 内置 .github/workflows/build-workbench.yml
+# 推送 workbench-v* 标签或手动触发 Actions：
+git tag workbench-v4.47.0
+git push origin workbench-v4.47.0
+
+# 云端并行在 macos-15 与 windows-latest 打包：
+# - a7r5-studio-workbench-mac (.dmg / .zip)
+# - a7r5-studio-workbench-win (Setup / Portable)</pre>
+  </div>
+</div>
+
+<div class="callout" style="margin-top:1.5mm;">
+  <strong class="ctitle">macOS 首次打开未公证 App 提示处理</strong>
+  若分发给其他 Mac 用户下载后系统提示「已损坏」或「无法验证开发者」，这是因为社区开源构建未购买苹果付费开发者证书。在终端执行一行 <code>xattr -cr "/Applications/A7R5 Studio Workbench.app"</code> 后即可正常双击打开。
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">11 / 12</span>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="thumb-tab orange">CH.10 FAQ</div>
+  <div class="page-pad">
+    <div class="running-head">
+      <div class="rh-left"><span>α7R V</span> Studio Workbench · Ver. 4.47 (Base 4.85) 使用说明书</div>
+      <div class="rh-right">CH.10 排错矩阵与 10 问 FAQ</div>
+    </div>
+    <div class="page-body">
+      
+
+<div class="chap-banner">
+  <div class="chap-num">CH.10</div>
+  <div class="chap-title-wrap">
+    <h1>常见故障排错矩阵与 10 问 FAQ</h1>
+    <div class="chap-sub">Troubleshooting Matrix, Real-World Pitfalls &amp; Frequently Asked Questions</div>
+  </div>
+</div>
+
+<h2>常见报错与一键排错表</h2>
+<table class="compact">
+  <thead>
+    <tr><th style="width:27%;">异常现象 / 报错信息</th><th style="width:29%;">根本原因</th><th style="width:44%;">标准解决办法</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>相机升级提示<strong>「文件版本不正确」</strong>或找不到更新文件</td>
+      <td>① 用 Finder 拷贝生成了 <code>._BODYDATA.DAT</code>；② 放进了 Slot 2；③ 固件版本号不高于机身当前版本。</td>
+      <td>改用本工作台「SD 卡安全刷写」重写（自动清除 <code>._*</code> 并 SHA-256 核验），确保插在 <strong>SLOT 1</strong>，且编译版本号高于相机当前版本。</td>
+    </tr>
+    <tr>
+      <td>编译报错 <code>--a7cr-dat is required</code></td>
+      <td>勾选了 <code>AI Auto 主体识别</code> 但未指定原厂 A7CR 2.01 <code>BODYDATA.DAT</code>。</td>
+      <td>在编译台选择你的 A7CR 2.01 原厂文件；若不需要 AI Auto，回裁剪工坊取消勾选它即可单文件编译。</td>
+    </tr>
+    <tr>
+      <td>Windows 提示找不到 <code>clang</code> 或 Python 模块缺失</td>
+      <td>系统未安装 LLVM 或未将 <code>clang.exe</code> 加入 PATH。</td>
+      <td>在 PowerShell 执行 <code>winget install LLVM.LLVM</code>，重开工作台并点击「重新体检」确认变绿。</td>
+    </tr>
+    <tr>
+      <td>编译通过但 <code>validation.lock.json</code> 校验跳过</td>
+      <td>正常现象！仅「19/19 全功能旗舰版」绑定固定锁文件散列。</td>
+      <td>自定义精简方案每次模块组合不同，散列自然唯一；但仍保留 100% 反向补丁审计、ext2 校验与独立解密 RSA 验签。</td>
+    </tr>
+    <tr>
+      <td>3 页 Fn 里某个魔改图标点了无反应</td>
+      <td>卡里残留旧版全功能 <code>FN3CFG.BIN</code>，但新刷了精简裁剪固件。</td>
+      <td>打开「3 页 Fn 配置台」→ 点<strong>「按已选模块自动排布」</strong>→ 点<strong>「直写 SD 卡」</strong>→ 彻底关机重开相机导入。</td>
+    </tr>
+    <tr>
+      <td>SD 卡扫描不到相机</td>
+      <td>相机 USB 模式设为了「遥控拍摄」或「MTP」，而非大容量存储。</td>
+      <td>相机菜单设为 <code>设置 → USB → USB 连接模式 → 大容量存储 (MSC)</code>，或直接拔卡用高速读卡器连接。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>高频 10 问 FAQ</h2>
+<div class="grid-2" style="font-size:7.8pt;line-height:1.42;">
+  <div class="space">
+    <p><strong>Q1：精简版真的比全功能版更凉快省电吗？</strong><br/>是的。未勾选模块不会进入最终二进制：例如裁掉 <code>custom_audio_4ch</code> 会去掉 4 路 CP 音频钩子和 250ms 连拍轮询；裁掉计算摄影会移除整个后台抓拍线程与 85+ KB 引擎；裁掉 <code>waveform_v2</code> 会剥离 3 路 CP VSYNC/VDF 钩子，实测 AP 体积可直降 79.4%。</p>
+    <p><strong>Q2：升级到 R5 4.85 基线后，旧卡上的 DCAL.BIN 还能直接用吗？</strong><br/>不能。R5 4.85 的 DCL3 v3 校色（12 路 VPH，ΔE₀₀=0.40）严格拒收旧 800 字节 DCL2 文件。刷写台会自动标记旧版 <code>DCAL.BIN</code>，点击「同步配套文件」即可一键替换为新版 864 字节 DCL3 v3 文件。</p>
+    <p><strong>Q3：以后想把裁掉的功能加回来怎么办？</strong><br/>在裁剪工坊重新勾选所需模块、点一下版本号 <code>+0.01</code>（如 <code>4.47 → 4.48</code>）重新编译并刷入 SD 卡升级即可，全程不到 1 分钟，原有滤镜与相机设置全部保留。</p>
+    <p><strong>Q4：为什么工作台强制把 1/25600 快门和 RAW 12-bit 绑定在一起？</strong><br/>IMX451E 传感器在 14-bit 下物理最短曝光时间约 1/14575 s，只有切到 12-bit 才支持精准 1/25600 s。原子耦合确保绝对不会出现 14-bit 误超速过曝。</p>
+    <p><strong>Q5：为什么工作台里不提供原厂 4.00 固件下载？</strong><br/>为严格遵守版权合规，项目只发布开源补丁与桌面工具源码，原厂 4.00 与 A7CR 2.01 升级包须由用户自行从官方渠道合法获取。</p>
+  </div>
+  <div>
+    <p><strong>Q6：Windows 上没有 e2fsck 和 openssl.exe，编译出来的固件安全吗？</strong><br/>完全安全。我们在 Windows 端内置了纯 Python 逐字节 ext2 inode 全量回读核验，并使用独立于 PyCryptodome 的 <code>cryptography</code> 密码学后端做双库 RSA-2048 验签与全量明文解密校验。</p>
+    <p><strong>Q7：换电脑后怎么迁移我的签名私钥？</strong><br/>请离线拷贝你原先的 <code>research-public.pem</code>、<code>research-signing-private.pem</code> 与原机备份 <code>cnflasha1.img</code> 到新电脑私有目录，macOS 记得 <code>chmod 600</code> 保护私钥。</p>
+    <p><strong>Q8：如果刷了精简版想回到原厂 4.00 怎么还原？</strong><br/>使用 RP2040-Zero 进入 MODE5 刷入原厂 4.00 <code>BODYDATA.DAT</code> 即可还原软件系统；若要彻底清除社区研究公钥，再使用你保存的本机 <code>cnflasha1.img</code> 恢复。</p>
+    <p><strong>Q9：LocalSend 无线快传需要额外装驱动或开电脑软件吗？</strong><br/>不需要额外驱动。手机或电脑装免费开源的 LocalSend App，让相机 Wi-Fi 连手机个人热点或同一路由器即可直接收图；不用时设为「关闭」零线程零耗电。</p>
+    <p><strong>Q10：遇到相机内异常怎么把有效证据发给社区排查？</strong><br/>连上工作台「SD 卡安全刷写」页，在底部点击 <code>R5SOUND.LOG</code> / <code>R5HDR.LOG</code> / <code>R5LSEND.LOG</code> / <code>R5AIRDROP.LOG</code> 复制日志，连同你的裁剪方案截图一并反馈即可。</p>
+  </div>
+</div>
+
+<div class="callout ok" style="margin-top:2.2mm;margin-bottom:0;">
+  <strong class="ctitle">开源许可与致谢</strong>
+  A7R5 Studio Workbench 与自定义固件补丁基于 <code>GPL-3.0-only</code> 开源发布。特别致谢 Hearts-Ace、Liwenru88 (a7r5-rea)、Aestate (A7R5-Toolbox)、DaCongJiang、Erlla、ArcaneLantern、xcsilent 以及所有参与实机测试的 Sony α7R V 机友！
+</div>
+
+    </div>
+    <div class="running-foot">
+      <span>A7R5 Studio Workbench (macOS &amp; Windows) · 社区开源文档（非索尼官方出品）</span>
+      <span class="page-num">12 / 12</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+appId: com.arakiw.a7r5.workbench
+productName: A7R5 Studio Workbench
+copyright: Copyright © 2026 ArakiW (Sony A7R V Custom Firmware Community)
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**/*
+  - electron/**/*
+  - assets/icon.png
+  - assets/icon.svg
+  - package.json
+  - "!electron/test_core.cjs"
+  - "!electron/test_e2e.cjs"
+mac:
+  category: public.app-category.photography
+  icon: assets/icon.png
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  hardenedRuntime: false
+  gatekeeperAssess: false
+dmg:
+  title: "A7R5 Studio Workbench ${version}"
+win:
+  icon: assets/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: A7R5 Studio Workbench
+portable:
+  artifactName: "A7R5-Studio-Workbench-${version}-Windows-x64-Portable.exe"

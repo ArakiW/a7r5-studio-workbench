@@ -216,6 +216,25 @@ function detectEnvironment(overrides = {}) {
   };
 }
 
+function resolveInputsConfigWithKeys(inputsJson, keyPaths = null) {
+  const inputsDir = path.dirname(path.resolve(inputsJson));
+  const parsedInputs = JSON.parse(fs.readFileSync(inputsJson, 'utf8'));
+  const resolved = {};
+  for (const [key, value] of Object.entries(parsedInputs)) {
+    if (typeof value === 'string' && value.trim() && !value.startsWith('~') && !path.isAbsolute(value)) {
+      resolved[key] = path.resolve(inputsDir, value);
+    } else {
+      resolved[key] = value;
+    }
+  }
+  if (keyPaths) {
+    if (keyPaths.public_key) resolved.public_key = keyPaths.public_key;
+    if (keyPaths.sony_public_key) resolved.sony_public_key = keyPaths.sony_public_key;
+    if (keyPaths.private_key) resolved.private_key = keyPaths.private_key;
+  }
+  return resolved;
+}
+
 function runModularBuild(opts, onEvent) {
   return new Promise((resolve, reject) => {
     if (activeProc) {
@@ -270,10 +289,7 @@ function runModularBuild(opts, onEvent) {
         ));
       }
       if (keyState.source !== 'inputs_json') {
-        const parsedInputs = JSON.parse(fs.readFileSync(inputsJson, 'utf8'));
-        parsedInputs.public_key = keyState.keyPaths.public_key;
-        parsedInputs.sony_public_key = keyState.keyPaths.sony_public_key;
-        parsedInputs.private_key = keyState.keyPaths.private_key;
+        const parsedInputs = resolveInputsConfigWithKeys(inputsJson, keyState.keyPaths);
         effectiveInputsJson = path.join(baseOut, `inputs-resolved-${safeVersion}-${stamp}.json`);
         fs.writeFileSync(effectiveInputsJson, JSON.stringify(parsedInputs, null, 2), 'utf8');
         onEvent({ type: 'log', line: `[keys] 已绑定本机已验签上游密钥目录 (${keyState.source}): ${keyState.activeDir}` });
@@ -483,6 +499,7 @@ function installPythonDeps(python, onProgress) {
 module.exports = {
   BASE_OFFICIAL_VERSION,
   validateTargetVersion,
+  resolveInputsConfigWithKeys,
   detectEnvironment,
   runModularBuild,
   cancelActiveBuild,

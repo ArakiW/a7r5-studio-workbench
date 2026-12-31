@@ -148,14 +148,14 @@ def main() -> int:
     progress(96, '正在写入 inputs.json...')
     inputs_cfg = {
         'original_dat': str(stock_dat),
-        'original_fdat': 'firmware.fdat',
-        'original_tar': 'firmware.tar',
-        'updater': 'updater.img',
-        'stock_ap': 'appFw.so',
-        'stock_cp': 'cpapp-b.bin',
-        'stock_nflasha5': 'nflasha5',
-        'stock_nflasha15': 'nflasha15',
-        'stock_nflasha8': 'nflasha8',
+        'original_fdat': str(fdat_path.resolve()),
+        'original_tar': str(tar_path.resolve()),
+        'updater': str(updater_path.resolve()),
+        'stock_ap': str(ap_path.resolve()),
+        'stock_cp': str(cp_path.resolve()),
+        'stock_nflasha5': str(n5_path.resolve()),
+        'stock_nflasha15': str(n15_path.resolve()),
+        'stock_nflasha8': str(n8_path.resolve()),
     }
     inputs_json = out_dir / 'inputs.json'
     inputs_json.write_text(json.dumps(inputs_cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

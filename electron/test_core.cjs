@@ -7,7 +7,7 @@ const path = require('path');
 const { loadCatalogData, resolveFeatures } = require('./resolver.cjs');
 const { buildModuleAwareDefaultConfig, encodeFn3, decodeFn3 } = require('./fn3.cjs');
 const { listDrives, inspectDcalFile } = require('./drives.cjs');
-const { validateTargetVersion } = require('./builder.cjs');
+const { validateTargetVersion, resolveInputsConfigWithKeys } = require('./builder.cjs');
 const {
   PRIMARY_BASE_URL,
   KEY_SPECS,
@@ -62,6 +62,32 @@ async function main() {
     assert.strictEqual(r.normalized, good);
   }
   console.log('  [PASS] Custom target version guard (strictly > base 4.00, 4.01..9.99)');
+
+  // 1c. Regression test: relative paths inside stock-400-inputs/inputs.json must resolve to absolute paths
+  // when inputs-resolved-*.json is emitted into a separate builds directory (fixes original_fdat failure)
+  const tmpInputsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'a7r5-inputs-rel-'));
+  try {
+    const srcJson = path.join(tmpInputsDir, 'inputs.json');
+    fs.writeFileSync(srcJson, JSON.stringify({
+      original_dat: path.join(tmpInputsDir, 'BODYDATA.DAT'),
+      original_fdat: 'firmware.fdat',
+      original_tar: 'firmware.tar',
+      updater: 'updater.img',
+      stock_ap: 'appFw.so',
+      stock_cp: 'cpapp-b.bin',
+    }, null, 2), 'utf8');
+    const resolvedCfg = resolveInputsConfigWithKeys(srcJson, {
+      public_key: '/tmp/k/research-public.pem',
+      sony_public_key: '/tmp/k/sony-original-public.pem',
+      private_key: '/tmp/k/research-signing-private.pem',
+    });
+    assert.strictEqual(resolvedCfg.original_fdat, path.join(tmpInputsDir, 'firmware.fdat'));
+    assert.strictEqual(resolvedCfg.stock_ap, path.join(tmpInputsDir, 'appFw.so'));
+    assert.strictEqual(resolvedCfg.private_key, '/tmp/k/research-signing-private.pem');
+  } finally {
+    fs.rmSync(tmpInputsDir, { recursive: true, force: true });
+  }
+  console.log('  [PASS] Relative inputs.json path resolution when writing inputs-resolved-*.json');
 
   // 2. Check core_base is never removable
   const emptyRes = resolveFeatures([]);

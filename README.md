@@ -2,7 +2,7 @@
 
 [![简体中文使用说明书 PDF](https://img.shields.io/badge/%F0%9F%93%96%20%E5%B7%A5%E4%BD%9C%E5%8F%B0%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20PDF%20(12%E9%A1%B5)-E85D04?style=for-the-badge)](docs/manuals/A7R5_Studio_Workbench_Manual_ZH.pdf)
 [![English User Manual PDF](https://img.shields.io/badge/%F0%9F%93%98%20Workbench%20Manual-English%20PDF%20(12%20Pages)-1E293B?style=for-the-badge)](docs/manuals/A7R5_Studio_Workbench_Manual_EN.pdf)
-[![Download Mac & Windows Release](https://img.shields.io/badge/%F0%9F%92%BE%20v4.47.0%20Release-macOS%20%26%20Windows%20%E5%85%A8%E9%87%8F%E5%8C%85-2563EB?style=for-the-badge)](https://github.com/ArakiW/a7r5-studio-workbench/releases/latest)
+[![Download Mac & Windows Release](https://img.shields.io/badge/%F0%9F%92%BE%20v4.47.1%20Release-macOS%20%26%20Windows%20%E5%85%A8%E9%87%8F%E5%8C%85-2563EB?style=for-the-badge)](https://github.com/ArakiW/a7r5-studio-workbench/releases/latest)
 [![Firmware Source Repo](https://img.shields.io/badge/%F0%9F%93%B7%20%E9%85%8D%E5%A5%97%E5%9B%BA%E4%BB%B6%E6%BA%90%E7%A0%81%E5%BA%93-sony--a7r5--custom--firmware-7C3AED?style=for-the-badge)](https://github.com/ArakiW/sony-a7r5-custom-firmware)
 [![AI Agent Manual](https://img.shields.io/badge/%F0%9F%A4%96%20AI%20%E4%B8%93%E7%94%A8%E6%89%8B%E5%86%8C%20%26%20%E5%90%AF%E5%8A%A8%E6%8C%87%E4%BB%A4-AI_AGENT_MANUAL-0D9488?style=for-the-badge)](docs/AI_AGENT_MANUAL.md)
 
@@ -22,8 +22,8 @@
 
 | 平台 | Release 压缩包 | 首次启动方法 |
 |---|---|---|
-| **🍎 macOS (Apple Silicon arm64)** | `A7R5-Studio-Workbench-4.47.0-macOS-arm64-FullKit.zip` | 解压后保持 `.app` 与同级目录在同一文件夹；若首次提示“无法验证开发者”，终端运行 `xattr -cr "A7R5 Studio Workbench.app"` 后双击打开 |
-| **🪟 Windows 10 / 11 (x64)** | `A7R5-Studio-Workbench-4.47.0-Windows-x64-FullKit.zip` | 解压到全英文路径（如 `D:\A7R5-Workbench\`），双击 `A7R5 Studio Workbench.exe`（SmartScreen 提示点「更多信息 → 仍要运行」） |
+| **🍎 macOS (Apple Silicon arm64)** | `A7R5-Studio-Workbench-4.47.1-macOS-arm64-FullKit.zip` | 解压后保持 `.app` 与同级目录在同一文件夹；若首次提示“无法验证开发者”，终端运行 `xattr -cr "A7R5 Studio Workbench.app"` 后双击打开 |
+| **🪟 Windows 10 / 11 (x64)** | `A7R5-Studio-Workbench-4.47.1-Windows-x64-FullKit.zip` | 解压到全英文路径（如 `D:\A7R5-Workbench\`），双击 `A7R5 Studio Workbench.exe`（SmartScreen 提示点「更多信息 → 仍要运行」） |
 
 ---
 

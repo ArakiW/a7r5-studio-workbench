@@ -146,15 +146,21 @@ function inspectKeysDir(dirPath) {
 function inspectInputsJsonKeys(inputsJsonPath) {
   if (!inputsJsonPath || !fs.existsSync(inputsJsonPath)) return null;
   try {
+    const baseDir = path.dirname(path.resolve(inputsJsonPath));
     const raw = JSON.parse(fs.readFileSync(inputsJsonPath, 'utf8'));
-    const files = KEY_SPECS.map((spec) => inspectSingleKeyFile(spec, raw[spec.inputField] || ''));
+    const resolveField = (v) => {
+      if (typeof v !== 'string' || !v.trim()) return '';
+      return path.isAbsolute(v) ? v : path.resolve(baseDir, v);
+    };
+    const files = KEY_SPECS.map((spec) => inspectSingleKeyFile(spec, resolveField(raw[spec.inputField])));
     const readyCount = files.filter((f) => f.verified).length;
     const keyPaths = {};
     for (const f of files) {
       if (f.verified) keyPaths[f.inputField] = f.path;
     }
+    const pubResolved = resolveField(raw.public_key);
     return {
-      dir: raw.public_key ? path.dirname(raw.public_key) : '',
+      dir: pubResolved ? path.dirname(pubResolved) : '',
       allReady: readyCount === KEY_SPECS.length,
       readyCount,
       totalCount: KEY_SPECS.length,

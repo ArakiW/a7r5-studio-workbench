@@ -1,7 +1,7 @@
 {
   "name": "a7r5-studio-workbench",
   "productName": "A7R5 Studio Workbench",
-  "version": "4.47.2",
+  "version": "4.47.3",
   "description": "Cross-platform (macOS & Windows) Modular Firmware Builder, Thermal Optimizer, Safe SD Flasher & 3-Page Fn Studio for Sony ILCE-7RM5 (A7R V)",
   "main": "electron/main.cjs",
   "author": "ArakiW",

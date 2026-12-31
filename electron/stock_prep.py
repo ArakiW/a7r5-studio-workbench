@@ -67,6 +67,9 @@ def main() -> int:
 
     sys.path.insert(0, str(bs_dir / 'lib'))
     sys.path.insert(0, str(bs_dir / 'vendor'))
+    import numpy as np
+    from Cryptodome.Cipher import AES
+    from fwtool.sony import constants as sony_constants
     from fwtool.sony import dat as sony_dat
     from fwtool.sony import fdat as sony_fdat
     from a7r5dat.ext2read import Ext2
@@ -87,12 +90,57 @@ def main() -> int:
     ap_path = out_dir / 'appFw.so'
     cp_path = out_dir / 'cpapp-b.bin'
 
-    progress(18, '正在解密 firmware.fdat (AES/BK4)...')
+    progress(18, '正在高速批量解密 firmware.fdat (CXD90057_k8 AES-CBC)...')
     with stock_dat.open('rb') as f:
         d = sony_dat.readDat(f)
-        _, fdat_stream = sony_fdat.decryptFdat(d.firmwareData)
+        enc = d.firmwareData
+        enc.seek(-0x110, 2)
+        body_size = enc.tell()
+        iv = enc.read(0x10)
+        if body_size <= 0 or body_size % 1024 != 0:
+            raise ValueError(f'无效的 FDAT 密文体长度：{body_size}')
+        ecb = AES.new(sony_constants.key_aes, AES.MODE_ECB)
+        cbc = AES.new(sony_constants.key_cxd90057_k8, AES.MODE_CBC, iv)
+        enc.seek(0)
+        done = 0
+        chunk_bytes = 4 << 20  # 4 MiB = 4096 blocks of 1024 B
+        last_pct = 18
         with fdat_path.open('wb') as wf:
-            shutil.copyfileobj(fdat_stream, wf, 4 << 20)
+            while done < body_size:
+                raw = enc.read(min(chunk_bytes, body_size - done))
+                if not raw or len(raw) % 1024 != 0:
+                    raise ValueError(f'读取 FDAT 密文块截断 (done={done}, got={len(raw)})')
+                if done == 0:
+                    dec = ecb.decrypt(raw[:512]) + cbc.decrypt(raw[512:])
+                else:
+                    dec = cbc.decrypt(raw)
+                words = np.frombuffer(dec, dtype='<u2').reshape(-1, 512)
+                if not bool(np.all((words[:, 1:].sum(axis=1, dtype=np.uint64) & 0xFFFF) == words[:, 0])):
+                    raise ValueError(f'FDAT 解密块校验和失败 (offset={done})')
+                sizes = words[:, 1] & 0x7FFF
+                ends = words[:, 1] >> 15
+                is_final = (done + len(raw) == body_size)
+                if is_final:
+                    if not (bool(np.all(ends[:-1] == 0)) and int(ends[-1]) == 1):
+                        raise ValueError('FDAT 尾块标志位校验失败')
+                    if len(sizes) > 1 and not bool(np.all(sizes[:-1] == 1020)):
+                        raise ValueError('FDAT 中间块有效载荷长度异常')
+                    last_sz = int(sizes[-1])
+                    if not (0 < last_sz <= 1020):
+                        raise ValueError(f'FDAT 尾块长度异常：{last_sz}')
+                    arr = np.frombuffer(dec, dtype=np.uint8).reshape(-1, 1024)
+                    if len(arr) > 1:
+                        wf.write(arr[:-1, 4:].tobytes())
+                    wf.write(arr[-1, 4:4 + last_sz].tobytes())
+                else:
+                    if not (bool(np.all(ends == 0)) and bool(np.all(sizes == 1020))):
+                        raise ValueError(f'FDAT 块头校验失败 (offset={done})')
+                    wf.write(np.frombuffer(dec, dtype=np.uint8).reshape(-1, 1024)[:, 4:].tobytes())
+                done += len(raw)
+                pct = 18 + int((done * 18) // body_size)
+                if pct >= last_pct + 4:
+                    last_pct = pct
+                    progress(pct, f'正在高速解密 firmware.fdat ({done // (1 << 20)}/{body_size // (1 << 20)} MB)...')
     verify_lock(locked, 'original_fdat', fdat_path)
 
     progress(38, '正在拆解 updater.img 与 firmware.tar...')
@@ -158,7 +206,7 @@ def main() -> int:
         'stock_nflasha8': str(n8_path.resolve()),
     }
     inputs_json = out_dir / 'inputs.json'
-    inputs_json.write_text(json.dumps(inputs_cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    inputs_json.write_text(json.dumps(inputs_cfg, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
 
     progress(100, '原厂 A7R V 4.00 全部 9 项输入文件解包并 SHA-256 验签完成！')
     print(json.dumps({
